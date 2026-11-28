@@ -57,6 +57,16 @@
     - role: bruzit.ansible.ssh_server
     - role: bruzit.ansible.fail2ban
 
+- name: Provision WireGuard
+  hosts: wireguard
+  pre_tasks:
+    - name: Assert one WireGuard hub
+      ansible.builtin.assert:
+        that: groups['wireguard_hub'] | default([]) | length == 1
+        fail_msg: The hub comes from the hcloud inventory; pass -i inventory.yaml -i hcloud.yaml
+  roles:
+    - role: bruzit.ansible.wireguard
+
 - name: Provision desktop applications
   hosts: workstations
   roles:

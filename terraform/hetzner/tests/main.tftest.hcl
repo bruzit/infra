@@ -57,6 +57,31 @@ run "firewall" {
   }
 }
 
+run "hub" {
+  command = plan
+
+  variables {
+    servers = {
+      cloud0 = {
+        server_type   = "cx23"
+        location      = "hel1"
+        image         = "ubuntu-26.04"
+        wireguard_hub = true
+      }
+    }
+  }
+
+  assert {
+    condition     = toset([for rule in hcloud_firewall.cloud["cloud0"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}"]) == toset(["in/tcp/22", "in/icmp/-", "in/udp/51820"])
+    error_message = "Hub firewall must add only 51820/udp inbound."
+  }
+
+  assert {
+    condition     = hcloud_server.cloud["cloud0"].labels["wireguard"] == "hub"
+    error_message = "Hub must be labeled wireguard=hub for the hcloud inventory group."
+  }
+}
+
 run "no_keys" {
   command = plan
 

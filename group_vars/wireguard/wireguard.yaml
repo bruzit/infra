@@ -1,0 +1,17 @@
+---
+wireguard_hub: "{{ groups['wireguard_hub'] | first }}"
+wireguard_psk: "{{ lookup('community.general.bitwarden', 'WireGuard PSK ' ~ wireguard_hub ~ ' ' ~ inventory_hostname, field='notes', result_count=1) | first }}"
+# A spoke as the hub's peer, templated in the spoke's context through hostvars
+wireguard_as_peer:
+  name: "{{ inventory_hostname }}"
+  public_key: "{{ wireguard_public_key | default('') }}"
+  preshared_key: "{{ wireguard_psk }}"
+  allowed_ips: ["{{ wireguard_address }}"]
+# Spokes accept everything from the hub but route only the VPN into it
+wireguard_peers:
+  - name: "{{ wireguard_hub }}"
+    public_key: "{{ hostvars[wireguard_hub].wireguard_public_key | default('') }}"
+    preshared_key: "{{ wireguard_psk }}"
+    allowed_ips: [0.0.0.0/0]
+    endpoint: "{{ hostvars[wireguard_hub].ipv4 }}"
+wireguard_routes: [10.0.0.0/8]

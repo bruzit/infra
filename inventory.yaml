@@ -34,6 +34,12 @@ all:
         wsl-beta:
         nas0:
         nas1:
+    # The hub joins wireguard_hub by its hcloud label wireguard=hub
+    wireguard:
+      children:
+        wireguard_hub:
+      hosts:
+        wsl-beta:
     # Hosts come from the hcloud.yaml inventory
     cloud:
       vars:
