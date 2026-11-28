@@ -37,6 +37,7 @@ Status: Provisioned (whole scope converged by `playbook.yaml` or Terraform), In 
 | `media`        | `pc3` (lab), `pc1`                           | SSH                 |
 | `wsl`          | `wsl-beta` (backup)                          | Local               |
 | `cloud`        | `cloud0` (Hetzner, `hcloud.yaml`)            | SSH                 |
+| `wireguard`    | `cloud0` (hub), `wsl-beta`                   | SSH, Local          |
 | `appliances`   | `nas0`, `nas1`                               | None (Synology DSM) |
 
 Tier groups set `bruzit_tier`: `test` (`pc0`, `pc3`, `cloud0`), `prod` (the rest); the playbook fails hosts without a valid tier.
@@ -172,6 +173,8 @@ The hcloud inventory plugin discovers the servers ([hetzner.hcloud: hcloud inven
 ```bash
 TF_ENV=test direnv exec . ansible-playbook -i inventory.yaml -i hcloud.yaml -l 'cloud:&test' playbook.yaml
 ```
+
+WireGuard: the hub is the server with `wireguard_hub = true` in the tfvars (label `wireguard=hub`, group `wireguard_hub`); peers are the `wireguard` group, each with `wireguard_address` and `wireguard_public_key` in `host_vars`. The preshared key per spoke is the Bitwarden secure note `WireGuard PSK <hub> <spoke>`, read with `BW_SESSION` set. A new peer, or a rebuilt hub, generates its key on the first run, which then fails on the missing public key; commit the printed key and run again. `wsl-beta` doesn't start the tunnel at boot: `sudo systemctl start wg-quick@wg0` outside the employer network.
 
 Then run the workflow with `destroy`. Unknown host keys are accepted on first contact; if a recycled address comes with a changed key, run `ssh-keygen -R <address>`.
 

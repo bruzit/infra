@@ -9,3 +9,5 @@ keyed_groups:
   - key: hcloud_labels.env
     prefix: ""
     separator: ""
+  - key: hcloud_labels.wireguard
+    prefix: wireguard

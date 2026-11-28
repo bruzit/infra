@@ -38,6 +38,17 @@ resource "hcloud_firewall" "cloud" {
     protocol   = "icmp"
     source_ips = local.anywhere
   }
+
+  dynamic "rule" {
+    for_each = each.value.wireguard_hub ? [51820] : []
+
+    content {
+      direction  = "in"
+      protocol   = "udp"
+      port       = rule.value
+      source_ips = local.anywhere
+    }
+  }
 }
 
 resource "hcloud_server" "cloud" {
@@ -49,7 +60,7 @@ resource "hcloud_server" "cloud" {
   image        = each.value.image
   ssh_keys     = [for key in hcloud_ssh_key.github : key.id]
   firewall_ids = [hcloud_firewall.cloud[each.key].id]
-  labels       = { role = "cloud", env = terraform.workspace }
+  labels       = merge({ role = "cloud", env = terraform.workspace }, each.value.wireguard_hub ? { wireguard = "hub" } : {})
 
   user_data = "#cloud-config\n${yamlencode({
     disable_root = true
