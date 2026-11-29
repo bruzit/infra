@@ -62,6 +62,11 @@
   roles:
     - role: bruzit.ansible.fail2ban
 
+- name: Provision Grafana Alloy
+  hosts: prod:!appliances
+  roles:
+    - role: bruzit.ansible.alloy
+
 - name: Provision WireGuard
   hosts: wireguard
   pre_tasks:
