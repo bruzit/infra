@@ -13,5 +13,5 @@ wireguard_peers:
     public_key: "{{ hostvars[wireguard_hub].wireguard_public_key | default('') }}"
     preshared_key: "{{ wireguard_psk }}"
     allowed_ips: [0.0.0.0/0]
-    endpoint: "{{ hostvars[wireguard_hub].ipv4 }}"
+    endpoint: "{{ hostvars[wireguard_hub].hcloud_ipv4 }}"
 wireguard_routes: [10.0.0.0/8]
