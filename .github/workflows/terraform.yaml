@@ -119,3 +119,11 @@ jobs:
         run: terraform -chdir=terraform/hetzner init -backend-config="bucket=$AWS_BUCKET"
       - name: Terraform ${{ inputs.action || 'apply' }}
         run: terraform -chdir=terraform/hetzner "$ACTION" -auto-approve -no-color -var-file="$TF_WORKSPACE.tfvars" 2>&1 | sed -E "$MASK_IPS"
+
+  ansible:
+    name: Ansible
+    needs: apply
+    if: inputs.action != 'destroy'
+    uses: ./.github/workflows/ansible.yaml
+    with:
+      tier: ${{ github.event_name == 'push' && 'prod' || inputs.tier }}
