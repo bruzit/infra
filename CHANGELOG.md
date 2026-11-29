@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.53.0](https://github.com/bruzit/infra/compare/v0.52.0...v0.53.0) (2026-11-29)
+
+### Features
+
+* **wireguard:** read psk from env ([0ca5ce7](https://github.com/bruzit/infra/commit/0ca5ce71beb45cfe485256324a5e81284e13bc73))
+
 ## [0.52.0](https://github.com/bruzit/infra/compare/v0.51.1...v0.52.0) (2026-11-29)
 
 ### Features
