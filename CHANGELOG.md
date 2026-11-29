@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.52.0](https://github.com/bruzit/infra/compare/v0.51.1...v0.52.0) (2026-11-29)
+
+### Features
+
+* **alloy:** set grafana cloud stack endpoints ([c2210f1](https://github.com/bruzit/infra/commit/c2210f13a650a8c1538092d588e450ea78085d5a))
+
 ## [0.51.1](https://github.com/bruzit/infra/compare/v0.51.0...v0.51.1) (2026-11-29)
 
 ### Bug Fixes
