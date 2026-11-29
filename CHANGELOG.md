@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.49.2](https://github.com/bruzit/infra/compare/v0.49.1...v0.49.2) (2026-11-29)
+
+### Bug Fixes
+
+* **wireguard:** take hub endpoint from hcloud_ipv4 ([5d710f9](https://github.com/bruzit/infra/commit/5d710f9390de29df3153737112ef6cb39ad7bf46))
+
 ## [0.49.1](https://github.com/bruzit/infra/compare/v0.49.0...v0.49.1) (2026-11-29)
 
 ### Bug Fixes
