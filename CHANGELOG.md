@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.49.0](https://github.com/bruzit/infra/compare/v0.48.0...v0.49.0) (2026-11-29)
+
+### Features
+
+* **wireguard:** add cloud0 hub and wsl-beta spoke ([b19b42b](https://github.com/bruzit/infra/commit/b19b42b2451038ea4ca6208a1acba6e3a8a12b32))
+
 ## [0.48.0](https://github.com/bruzit/infra/compare/v0.47.0...v0.48.0) (2026-11-26)
 
 ### Features
