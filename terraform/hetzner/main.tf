@@ -10,7 +10,10 @@ data "http" "github_keys" {
 }
 
 locals {
-  ssh_keys = [for key in split("\n", data.http.github_keys.response_body) : trimspace(key) if trimspace(key) != ""]
+  ssh_keys = concat(
+    [for key in split("\n", data.http.github_keys.response_body) : trimspace(key) if trimspace(key) != ""],
+    ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJRdVVMXYf2cIRJh06sDhs2Tvl7ODz4KQKIMYKhsgV/8 bruzit-infra-ci"],
+  )
   anywhere = ["0.0.0.0/0", "::/0"]
 }
 

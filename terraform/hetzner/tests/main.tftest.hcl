@@ -33,13 +33,13 @@ run "server" {
   }
 
   assert {
-    condition     = length(hcloud_ssh_key.github) == 2 && length(hcloud_server.cloud["cloud0"].ssh_keys) == 2
-    error_message = "Server must have every GitHub key."
+    condition     = length(hcloud_ssh_key.github) == 3 && length(hcloud_server.cloud["cloud0"].ssh_keys) == 3
+    error_message = "Server must have every GitHub key and the CI key."
   }
 
   assert {
-    condition     = yamldecode(trimprefix(hcloud_server.cloud["cloud0"].user_data, "#cloud-config\n")).users[0].ssh_authorized_keys == ["ssh-ed25519 AAAAone", "ssh-ed25519 AAAAtwo"]
-    error_message = "User mb must have every GitHub key."
+    condition     = yamldecode(trimprefix(hcloud_server.cloud["cloud0"].user_data, "#cloud-config\n")).users[0].ssh_authorized_keys == ["ssh-ed25519 AAAAone", "ssh-ed25519 AAAAtwo", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJRdVVMXYf2cIRJh06sDhs2Tvl7ODz4KQKIMYKhsgV/8 bruzit-infra-ci"]
+    error_message = "User mb must have every GitHub key and the CI key."
   }
 
   assert {
