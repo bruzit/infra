@@ -8,6 +8,12 @@
         that: bruzit_tier is defined and bruzit_tier in ['dev', 'test', 'stg', 'prod']
         fail_msg: "{{ inventory_hostname }} has no valid bruzit_tier"
 
+# Before any role applies the firewall, so enforce mode keeps SSH open
+- name: Provision SSH server
+  hosts: workstations:media:cloud
+  roles:
+    - role: bruzit.ansible.ssh_server
+
 - name: Provision base system
   hosts: all:!appliances
   roles:
@@ -51,10 +57,9 @@
     - role: bruzit.ansible.yq
     - role: bruzit.ansible.mc
 
-- name: Provision SSH access
+- name: Provision fail2ban
   hosts: workstations:media:cloud
   roles:
-    - role: bruzit.ansible.ssh_server
     - role: bruzit.ansible.fail2ban
 
 - name: Provision WireGuard
