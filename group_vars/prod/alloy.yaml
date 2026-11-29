@@ -3,4 +3,4 @@ alloy_metrics_url: "{{ undef('alloy_metrics_url: Grafana Cloud stack Prometheus 
 alloy_metrics_username: "{{ undef('alloy_metrics_username: Grafana Cloud stack Prometheus instance ID') }}"
 alloy_logs_url: "{{ undef('alloy_logs_url: Grafana Cloud stack Loki push URL') }}"
 alloy_logs_username: "{{ undef('alloy_logs_username: Grafana Cloud stack Loki user ID') }}"
-alloy_token: "{{ lookup('community.general.bitwarden', 'Grafana Cloud ' ~ inventory_hostname, field='password', result_count=1) | first }}"
+alloy_token: "{{ lookup('community.general.bitwarden', 'Grafana Cloud ' ~ inventory_hostname, field='notes', result_count=1) | first }}"
