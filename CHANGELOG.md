@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.1](https://github.com/bruzit/infra/compare/v0.51.0...v0.51.1) (2026-11-29)
+
+### Bug Fixes
+
+* **alloy:** read grafana cloud token from bitwarden secure note ([05ab35b](https://github.com/bruzit/infra/commit/05ab35b1627fdcc96dc2bc18bbd69f8e6ca829df))
+
 ## [0.51.0](https://github.com/bruzit/infra/compare/v0.50.0...v0.51.0) (2026-11-29)
 
 ### Features
