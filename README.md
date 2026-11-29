@@ -87,6 +87,7 @@ Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts
 | Group                            | Roles                                                                                                                                  |
 |----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
 | All but `appliances`             | apt, users                                                                                                                             |
+| `prod` but `appliances`          | alloy: node metrics and journal to Grafana Cloud                                                                                       |
 | `workstations`, `wsl`            | SSH key, git (identity, SSH commit signing, clones), claude, direnv, starship, gh, bitwarden_cli, terraform, docker, jq, pwgen, yq, mc |
 | `workstations`, `media`, `cloud` | ssh_server, fail2ban                                                                                                                   |
 | `workstations`, `media`          | grub (10 s menu), tmp (tmpfs `/tmp`), nfs_client: `nas0` `mm` read-only; on `workstations` also `nas1` `mb`, `bruzit` read-write       |
@@ -106,6 +107,7 @@ Host notes:
 
 - `workstations`, `media`: NAS shares mount under `/mnt/<nas>/<share>` on first access. Set up the NFS exports by hand in DSM, restricted to these hosts.
 - `media`: set the Kodi web server password as `KODI_WEBSERVER_PASSWORD` in `.env`. `pc1` outputs to its `HDMI-A-1` TV with HDMI audio.
+- `prod`: Grafana Cloud stack endpoints for Alloy are in [`group_vars/prod/alloy.yaml`](group_vars/prod/alloy.yaml). Each host pushes with its own token, the password of the Bitwarden login `Grafana Cloud <host>`, read with `BW_SESSION` set. Create it by hand in the Grafana Cloud access policy `hosts` (scopes `metrics:write`, `logs:write`), named after the host, expiring after 1 year.
 - `wsl`: after the first run, run `wsl --shutdown` from Windows. `ansible.builtin.reboot` refuses local connections, so keep `system_reboot_when_needed` false and reboot by hand after kernel upgrades. `wsl-beta` resolves DNS via the WSL NAT gateway. I deliberately skip the default-deny inbound nftables firewall here: WSL NAT exposes the host only to Windows, whose firewall applies, so the `nftables` role is off on WSL by default.
 
 ### Claude Code Status Line
