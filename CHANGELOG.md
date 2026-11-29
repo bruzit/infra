@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.0](https://github.com/bruzit/infra/compare/v0.50.0...v0.51.0) (2026-11-29)
+
+### Features
+
+* **alloy:** ship prod host metrics and journal to grafana cloud ([8ecf0c6](https://github.com/bruzit/infra/commit/8ecf0c605f97e9f1e53e5410181345674bb2f65f))
+
 ## [0.50.0](https://github.com/bruzit/infra/compare/v0.49.2...v0.50.0) (2026-11-29)
 
 ### Features
