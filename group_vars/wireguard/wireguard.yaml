@@ -1,6 +1,8 @@
 ---
 wireguard_hub: "{{ groups['wireguard_hub'] | first }}"
-wireguard_psk: "{{ lookup('community.general.bitwarden', 'WireGuard PSK ' ~ wireguard_hub ~ ' ' ~ inventory_hostname, field='notes', result_count=1) | first }}"
+wireguard_psk: >-
+  {{ lookup('ansible.builtin.env', ('WIREGUARD_PSK_' ~ wireguard_hub ~ '_' ~ inventory_hostname) | upper | replace('-', '_'),
+  default=undef('WIREGUARD_PSK_<HUB>_<SPOKE> not set, see .env.tmpl')) }}
 # A spoke as the hub's peer, templated in the spoke's context through hostvars
 wireguard_as_peer:
   name: "{{ inventory_hostname }}"
