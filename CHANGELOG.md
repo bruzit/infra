@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.50.0](https://github.com/bruzit/infra/compare/v0.49.2...v0.50.0) (2026-11-29)
+
+### Features
+
+* **wireguard:** add cloud0 and wsl-beta public keys ([c180706](https://github.com/bruzit/infra/commit/c18070639be631a9028f592ae51b810fc50de364))
+
 ## [0.49.2](https://github.com/bruzit/infra/compare/v0.49.1...v0.49.2) (2026-11-29)
 
 ### Bug Fixes
