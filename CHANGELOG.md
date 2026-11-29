@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.49.1](https://github.com/bruzit/infra/compare/v0.49.0...v0.49.1) (2026-11-29)
+
+### Bug Fixes
+
+* **playbook:** provision ssh server before roles apply the firewall ([789bd3c](https://github.com/bruzit/infra/commit/789bd3cb9a135696d3ace726dc7f5f09190450d5))
+
 ## [0.49.0](https://github.com/bruzit/infra/compare/v0.48.0...v0.49.0) (2026-11-29)
 
 ### Features
