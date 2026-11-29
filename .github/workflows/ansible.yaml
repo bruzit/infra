@@ -1,0 +1,107 @@
+---
+name: Ansible
+
+on:
+  pull_request:
+    paths: &paths
+      - ansible.cfg
+      - group_vars/**
+      - hcloud.yaml
+      - host_vars/**
+      - inventory.yaml
+      - playbook.yaml
+      - requirements.yaml
+      - .github/workflows/ansible.yaml
+  push:
+    branches:
+      - main
+    paths: *paths
+  workflow_call:
+    inputs:
+      tier:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: Tier of the cloud hosts.
+        type: choice
+        options:
+          - test
+          - prod
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TIER: ${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}
+  # Addresses are private
+  MASK_IPS: 's/\b[1-9][0-9]{0,2}(\.[0-9]{1,3}){3}\b/<ipv4>/g; s/\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){2,7}(\/[0-9]+)?/<ipv6>/gi'
+
+jobs:
+  check:
+    name: Check (${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }})
+    environment: ${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}-plan
+    runs-on: ubuntu-latest
+    outputs:
+      hosts: ${{ steps.hosts.outputs.count }}
+    env:
+      HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+      WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - &install
+        name: Install Ansible
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ansible"
+          "$RUNNER_TEMP/ansible/bin/pip" install --quiet ansible-core hcloud
+          echo "$RUNNER_TEMP/ansible/bin" >>"$GITHUB_PATH"
+      - &collections
+        name: Install collections
+        run: ansible-galaxy collection install -r requirements.yaml
+      - name: List hosts
+        id: hosts
+        run: echo "count=$(ansible-inventory -i inventory.yaml -i hcloud.yaml --limit "cloud:&$TIER" --list | jq '._meta.hostvars | length')" >>"$GITHUB_OUTPUT"
+      - name: Set up SSH key
+        if: github.event_name == 'pull_request' && steps.hosts.outputs.count != '0'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" >"$RUNNER_TEMP/id_ed25519")
+          echo "ANSIBLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/id_ed25519" >>"$GITHUB_ENV"
+      - name: Ansible check
+        if: github.event_name == 'pull_request' && steps.hosts.outputs.count != '0'
+        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" --check playbook.yaml 2>&1 | sed -E "$MASK_IPS"
+
+  apply:
+    name: Apply
+    needs: check
+    if: github.event_name != 'pull_request' && needs.check.outputs.hosts != '0'
+    environment: ${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ansible-${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}
+      cancel-in-progress: false
+    env:
+      HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+      WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
+    steps:
+      - *checkout
+      - *install
+      - *collections
+      - name: Set up SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" >"$RUNNER_TEMP/id_ed25519")
+          echo "ANSIBLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/id_ed25519" >>"$GITHUB_ENV"
+      - name: Ansible apply
+        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" playbook.yaml 2>&1 | sed -E "$MASK_IPS"

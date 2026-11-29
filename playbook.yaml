@@ -8,6 +8,21 @@
         that: bruzit_tier is defined and bruzit_tier in ['dev', 'test', 'stg', 'prod']
         fail_msg: "{{ inventory_hostname }} has no valid bruzit_tier"
 
+- name: Wait for cloud-init
+  hosts: cloud
+  gather_facts: false
+  tasks:
+    - name: Wait for SSH
+      ansible.builtin.wait_for_connection:
+      check_mode: false
+    - name: Wait for cloud-init
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+      check_mode: false
+      # 2: done with recoverable errors
+      failed_when: wait.rc not in [0, 2]
+      register: wait
+
 # Before any role applies the firewall, so enforce mode keeps SSH open
 - name: Provision SSH server
   hosts: workstations:media:cloud
