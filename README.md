@@ -61,6 +61,14 @@ ansible-playbook -K -c local -l <host> playbook.yaml
 
 After that, run it from any controller. It reaches SSH hosts by hostname; on Ubuntu 25.10 and newer it becomes root via `sudo.ws` automatically.
 
+Add the host's ed25519 key to [`ssh_known_hosts`](ssh_known_hosts), the public registry of SSH host keys, read on the host itself, then open a PR:
+
+```bash
+echo "<host> $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)" >> ssh_known_hosts
+```
+
+Machines outside the playbook trust the hosts with `curl -fsS https://raw.githubusercontent.com/bruzit/infra/main/ssh_known_hosts >> ~/.ssh/known_hosts`.
+
 ### Controller
 
 Every `workstations` and `wsl` host is a controller, a machine that runs Ansible: `pc4` is the primary one, `pc2` and `wsl-beta` are backups. The first local run installs gh (git credential helper) and direnv, and generates the SSH key `~/.ssh/id_ed25519` and the commit signing key `~/.ssh/id_ed25519_signing`. Log in to GitHub and register both keys; if you're already logged in, run `gh auth refresh -s admin:ssh_signing_key` first:
