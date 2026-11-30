@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.54.0](https://github.com/bruzit/infra/compare/v0.53.0...v0.54.0) (2026-11-30)
+
+### Features
+
+* **ci:** converge cloud hosts with ansible workflow ([6a3d162](https://github.com/bruzit/infra/commit/6a3d1625623824a405da9631ca890498cb34430c))
+
 ## [0.53.0](https://github.com/bruzit/infra/compare/v0.52.0...v0.53.0) (2026-11-29)
 
 ### Features
