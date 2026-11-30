@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.56.0](https://github.com/bruzit/infra/compare/v0.55.0...v0.56.0) (2026-11-30)
+
+### Features
+
+* add ssh host key registry ([b28293d](https://github.com/bruzit/infra/commit/b28293dd621d62fbe17a7d135177b6d5c6cf33bd))
+
 ## [0.55.0](https://github.com/bruzit/infra/compare/v0.54.0...v0.55.0) (2026-11-30)
 
 ### Features
