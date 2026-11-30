@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.55.0](https://github.com/bruzit/infra/compare/v0.54.0...v0.55.0) (2026-11-30)
+
+### Features
+
+* **hetzner:** authorize ci ssh key ([3f10f43](https://github.com/bruzit/infra/commit/3f10f43499472e4fc4c09366d59b7c55067d55ed))
+
 ## [0.54.0](https://github.com/bruzit/infra/compare/v0.53.0...v0.54.0) (2026-11-30)
 
 ### Features
