@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.57.0](https://github.com/bruzit/infra/compare/v0.56.0...v0.57.0) (2026-12-01)
+
+### Features
+
+* serve bruzit.com from cloudflare pages ([0839384](https://github.com/bruzit/infra/commit/0839384425e0bab394039282c0218ace729b107f))
+
 ## [0.56.0](https://github.com/bruzit/infra/compare/v0.55.0...v0.56.0) (2026-11-30)
 
 ### Features
