@@ -2,9 +2,11 @@ servers = {}
 
 zones = {
   "bruzit.com" = {
+    "@ CAA"      = ["0 issue \"pki.goog; cansignhttpexchanges=yes\"", "0 issue \"letsencrypt.org\"", "0 issue \"ssl.com\"", "0 issue \"sectigo.com\"", "0 issuewild \";\""]
     "@ MX"       = ["0 ."]
     "@ TXT"      = ["\"v=spf1 -all\""]
     "_dmarc TXT" = ["\"v=DMARC1; p=reject\""]
+    "www CNAME"  = ["bruzit-com.pages.dev."]
   }
   "bruzina.cz" = {
     "@ A"                              = ["168.119.167.224"]

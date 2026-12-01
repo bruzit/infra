@@ -15,9 +15,11 @@ locals {
   }
 
   api_tokens = {
-    "Cloudflare API Prod R" = { permissions = ["Workers R2 Storage Read", "Pages Read", "Account API Tokens Read", "Account Settings Read"], repository = "infra", environment = "cloudflare-prod-plan" }
-    "Pages Deploy Prod"     = { permissions = ["Pages Write"], repository = "martin.bruzina.cz", environment = "prod" }
-    "Pages Deploy Test"     = { permissions = ["Pages Write"], repository = "martin.bruzina.cz", environment = "test" }
+    "Cloudflare API Prod R"        = { permissions = ["Workers R2 Storage Read", "Pages Read", "Account API Tokens Read", "Account Settings Read"], repository = "infra", environment = "cloudflare-prod-plan" }
+    "Pages Deploy Prod"            = { permissions = ["Pages Write"], repository = "martin.bruzina.cz", environment = "prod" }
+    "Pages Deploy Test"            = { permissions = ["Pages Write"], repository = "martin.bruzina.cz", environment = "test" }
+    "Pages Deploy Prod bruzit.com" = { permissions = ["Pages Write"], repository = "bruzit.com", environment = "prod" }
+    "Pages Deploy Test bruzit.com" = { permissions = ["Pages Write"], repository = "bruzit.com", environment = "test" }
   }
 
   r2_permission = { false = "Workers R2 Storage Bucket Item Read", true = "Workers R2 Storage Bucket Item Write" }
