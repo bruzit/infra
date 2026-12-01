@@ -70,7 +70,7 @@ run "secrets" {
   }
 
   assert {
-    condition     = toset([for s in github_actions_environment_secret.cloudflare_api_token : "${s.repository}/${s.environment}"]) == toset(["infra/cloudflare-prod-plan", "martin.bruzina.cz/prod", "martin.bruzina.cz/test"])
+    condition     = toset([for s in github_actions_environment_secret.cloudflare_api_token : "${s.repository}/${s.environment}"]) == toset(["infra/cloudflare-prod-plan", "martin.bruzina.cz/prod", "martin.bruzina.cz/test", "bruzit.com/prod", "bruzit.com/test"])
     error_message = "The Pages deploy tokens and the Cloudflare root's read token go to GitHub."
   }
 }
@@ -86,6 +86,16 @@ run "pages" {
   assert {
     condition     = cloudflare_pages_domain.martin_bruzina_cz.name == "martin.bruzina.cz" && cloudflare_pages_domain.martin_bruzina_cz.project_name == "martin-bruzina-cz"
     error_message = "martin.bruzina.cz is the custom domain of martin-bruzina-cz."
+  }
+
+  assert {
+    condition     = cloudflare_pages_project.bruzit_com.name == "bruzit-com" && cloudflare_pages_project.bruzit_com.production_branch == "main" && cloudflare_pages_project.bruzit_com.source == null
+    error_message = "Pages project bruzit-com deploys main by direct upload."
+  }
+
+  assert {
+    condition     = cloudflare_pages_domain.bruzit_com.name == "www.bruzit.com" && cloudflare_pages_domain.bruzit_com.project_name == "bruzit-com"
+    error_message = "www.bruzit.com is the custom domain of bruzit-com."
   }
 }
 
