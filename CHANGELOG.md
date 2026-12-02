@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.58.0](https://github.com/bruzit/infra/compare/v0.57.0...v0.58.0) (2026-12-02)
+
+### Features
+
+* **claude:** install sox for /voice on wsl ([9d89de9](https://github.com/bruzit/infra/commit/9d89de95bcc22dba8bfc726c818360426586786e))
+
 ## [0.57.0](https://github.com/bruzit/infra/compare/v0.56.0...v0.57.0) (2026-12-01)
 
 ### Features
