@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.59.0](https://github.com/bruzit/infra/compare/v0.58.0...v0.59.0) (2026-12-03)
+
+### Features
+
+* mount nas shares under /mnt/nas, add mbs and mbs1, link ~/nas ([a8f9237](https://github.com/bruzit/infra/commit/a8f92370d4b989c240f3febce0f3bf3f878f3f74))
+
 ## [0.58.0](https://github.com/bruzit/infra/compare/v0.57.0...v0.58.0) (2026-12-02)
 
 ### Features
