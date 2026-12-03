@@ -1,9 +1,14 @@
 ---
 nfs_client_mounts:
   - src: 192.168.1.5:/volume1/mm
-    path: /mnt/nas0/mm
+    path: /mnt/nas/mm
     ro: true
   - src: 192.168.1.6:/volume2/mb
-    path: /mnt/nas1/mb
+    path: /mnt/nas/mb
   - src: 192.168.1.6:/volume2/bruzit
-    path: /mnt/nas1/bruzit
+    path: /mnt/nas/bruzit
+  - src: 192.168.1.6:/volume1/mbs
+    path: /mnt/nas/mbs
+  - src: 192.168.1.6:/volume1/mbs1
+    path: /mnt/nas/mbs1
+nfs_client_users: "{{ accounts | map(attribute='name') }}"
