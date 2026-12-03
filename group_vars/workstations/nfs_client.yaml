@@ -2,7 +2,6 @@
 nfs_client_mounts:
   - src: 192.168.1.5:/volume1/mm
     path: /mnt/nas/mm
-    ro: true
   - src: 192.168.1.6:/volume2/mb
     path: /mnt/nas/mb
   - src: 192.168.1.6:/volume2/bruzit
