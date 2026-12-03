@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.60.0](https://github.com/bruzit/infra/compare/v0.59.0...v0.60.0) (2026-12-03)
+
+### Features
+
+* mount mm read-write on workstations ([b906b36](https://github.com/bruzit/infra/commit/b906b3655b62fb363d1c7218de7e930036bd0449))
+
 ## [0.59.0](https://github.com/bruzit/infra/compare/v0.58.0...v0.59.0) (2026-12-03)
 
 ### Features
