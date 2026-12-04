@@ -1,0 +1,4 @@
+---
+users_authorized_keys:
+  mb:
+    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJRdVVMXYf2cIRJh06sDhs2Tvl7ODz4KQKIMYKhsgV/8 bruzit-infra-ci
