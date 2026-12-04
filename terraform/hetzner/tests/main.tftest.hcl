@@ -52,8 +52,18 @@ run "firewall" {
   command = plan
 
   assert {
-    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}"]) == toset(["in/tcp/22", "in/icmp/-"])
+    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}" if rule.direction == "in"]) == toset(["in/tcp/22", "in/icmp/-"])
     error_message = "Firewall must allow only 22/tcp and ICMP inbound."
+  }
+
+  assert {
+    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}" if rule.direction == "out"]) == toset(["out/tcp/53", "out/tcp/80", "out/tcp/443", "out/tcp/853", "out/tcp/4460", "out/udp/53", "out/udp/123", "out/icmp/-"])
+    error_message = "Firewall must allow only DNS, HTTP(S), NTP/NTS and ICMP outbound."
+  }
+
+  assert {
+    condition     = alltrue([for rule in hcloud_firewall.cloud["foo"].rule : toset(rule.destination_ips) == toset(["0.0.0.0/0", "::/0"]) if rule.direction == "out"])
+    error_message = "Outbound rules must allow any destination."
   }
 }
 
@@ -72,8 +82,13 @@ run "hub" {
   }
 
   assert {
-    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}"]) == toset(["in/tcp/22", "in/icmp/-", "in/udp/51820"])
+    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}" if rule.direction == "in"]) == toset(["in/tcp/22", "in/icmp/-", "in/udp/51820"])
     error_message = "Hub firewall must add only 51820/udp inbound."
+  }
+
+  assert {
+    condition     = toset([for rule in hcloud_firewall.cloud["foo"].rule : "${rule.direction}/${rule.protocol}/${coalesce(rule.port, "-")}" if rule.direction == "out"]) == toset(["out/tcp/53", "out/tcp/80", "out/tcp/443", "out/tcp/853", "out/tcp/4460", "out/udp/53", "out/udp/123", "out/icmp/-"])
+    error_message = "Hub firewall must add no outbound rule."
   }
 
   assert {
