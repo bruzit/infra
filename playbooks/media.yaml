@@ -1,0 +1,49 @@
+---
+# Before any role applies the firewall, so enforce mode keeps SSH open
+- name: Provision SSH server
+  hosts: media
+  roles:
+    - role: bruzit.ansible.ssh_server
+
+- name: Provision base system
+  hosts: media
+  roles:
+    - role: bruzit.ansible.apt
+    - role: bruzit.ansible.htop
+    - role: bruzit.ansible.users
+      users_accounts: "{{ accounts }}"
+
+# Physical Ubuntu hosts; appliances run DSM, wsl and cloud boot without a menu
+- name: Provision bootloader and /tmp
+  hosts: media
+  roles:
+    - role: bruzit.ansible.grub
+      grub_timeout: 10
+    - role: bruzit.ansible.tmp
+
+- name: Provision NAS mounts
+  hosts: media
+  roles:
+    - role: bruzit.ansible.nfs_client
+
+- name: Provision fail2ban
+  hosts: media
+  roles:
+    - role: bruzit.ansible.fail2ban
+
+- name: Provision Grafana Alloy
+  hosts: media:&prod
+  roles:
+    - role: bruzit.ansible.alloy
+
+- name: Provision unattended upgrades
+  hosts: media
+  roles:
+    - role: bruzit.ansible.unattended_upgrades
+      unattended_upgrades_reboot: true
+
+- name: Provision media server
+  hosts: media
+  roles:
+    - role: bruzit.ansible.kodi_youtube
+    - role: bruzit.ansible.kodi_netflix

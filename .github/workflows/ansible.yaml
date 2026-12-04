@@ -9,8 +9,9 @@ on:
       - hcloud.yaml
       - host_vars/**
       - inventory.yaml
-      - playbook.yaml
+      - playbooks/**
       - requirements.yaml
+      - site.yaml
       - .github/workflows/ansible.yaml
   push:
     branches:
@@ -79,7 +80,7 @@ jobs:
           echo "ANSIBLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/id_ed25519" >>"$GITHUB_ENV"
       - name: Ansible check
         if: github.event_name == 'pull_request' && steps.hosts.outputs.count != '0'
-        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" --check playbook.yaml 2>&1 | sed -E "$MASK_IPS"
+        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" --check site.yaml 2>&1 | sed -E "$MASK_IPS"
 
   apply:
     name: Apply
@@ -104,4 +105,4 @@ jobs:
           (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" >"$RUNNER_TEMP/id_ed25519")
           echo "ANSIBLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/id_ed25519" >>"$GITHUB_ENV"
       - name: Ansible apply
-        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" playbook.yaml 2>&1 | sed -E "$MASK_IPS"
+        run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" site.yaml 2>&1 | sed -E "$MASK_IPS"

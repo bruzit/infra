@@ -1,0 +1,55 @@
+---
+- name: Wait for cloud-init
+  hosts: cloud
+  gather_facts: false
+  tasks:
+    - name: Wait for SSH
+      ansible.builtin.wait_for_connection:
+      check_mode: false
+    - name: Wait for cloud-init
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+      check_mode: false
+      # 2: done with recoverable errors
+      failed_when: wait.rc not in [0, 2]
+      register: wait
+
+# Before any role applies the firewall, so enforce mode keeps SSH open
+- name: Provision SSH server
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.ssh_server
+
+- name: Provision base system
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.apt
+    - role: bruzit.ansible.htop
+    - role: bruzit.ansible.users
+      users_accounts: "{{ accounts }}"
+
+- name: Provision fail2ban
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.fail2ban
+
+- name: Provision Grafana Alloy
+  hosts: cloud:&prod
+  roles:
+    - role: bruzit.ansible.alloy
+
+- name: Provision WireGuard
+  hosts: cloud:&wireguard
+  pre_tasks:
+    - name: Assert one WireGuard hub
+      ansible.builtin.assert:
+        that: groups['wireguard_hub'] | default([]) | length == 1
+        fail_msg: The hub comes from the hcloud inventory; pass -i inventory.yaml -i hcloud.yaml
+  roles:
+    - role: bruzit.ansible.wireguard
+
+- name: Provision unattended upgrades
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.unattended_upgrades
+      unattended_upgrades_reboot: true

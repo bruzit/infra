@@ -1,0 +1,21 @@
+---
+- name: Check tiers
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Assert tier
+      ansible.builtin.assert:
+        that: bruzit_tier is defined and bruzit_tier in ['dev', 'test', 'stg', 'prod']
+        fail_msg: "{{ inventory_hostname }} has no valid bruzit_tier"
+
+- name: Provision workstations
+  ansible.builtin.import_playbook: playbooks/workstations.yaml
+
+- name: Provision media servers
+  ansible.builtin.import_playbook: playbooks/media.yaml
+
+- name: Provision WSL hosts
+  ansible.builtin.import_playbook: playbooks/wsl.yaml
+
+- name: Provision cloud hosts
+  ansible.builtin.import_playbook: playbooks/cloud.yaml
