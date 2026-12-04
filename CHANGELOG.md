@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.63.0](https://github.com/bruzit/infra/compare/v0.62.0...v0.63.0) (2026-12-04)
+
+### Features
+
+* **claude:** pin plugin marketplace to a commit ([5306fd8](https://github.com/bruzit/infra/commit/5306fd81daa1757bc12e24e84bc442eaff952637))
+
 ## [0.62.0](https://github.com/bruzit/infra/compare/v0.61.0...v0.62.0) (2026-12-04)
 
 ### Features
