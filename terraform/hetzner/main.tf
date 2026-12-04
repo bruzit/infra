@@ -15,6 +15,7 @@ locals {
     ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJRdVVMXYf2cIRJh06sDhs2Tvl7ODz4KQKIMYKhsgV/8 bruzit-infra-ci"],
   )
   anywhere = ["0.0.0.0/0", "::/0"]
+  outbound = { tcp = ["53", "80", "443", "853", "4460"], udp = ["53", "123"] }
 }
 
 resource "hcloud_ssh_key" "github" {
@@ -51,6 +52,23 @@ resource "hcloud_firewall" "cloud" {
       port       = rule.value
       source_ips = local.anywhere
     }
+  }
+
+  dynamic "rule" {
+    for_each = flatten([for protocol, ports in local.outbound : [for port in ports : { protocol = protocol, port = port }]])
+
+    content {
+      direction       = "out"
+      protocol        = rule.value.protocol
+      port            = rule.value.port
+      destination_ips = local.anywhere
+    }
+  }
+
+  rule {
+    direction       = "out"
+    protocol        = "icmp"
+    destination_ips = local.anywhere
   }
 }
 
