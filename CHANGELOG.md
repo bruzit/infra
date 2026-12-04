@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.62.0](https://github.com/bruzit/infra/compare/v0.61.0...v0.62.0) (2026-12-04)
+
+### Features
+
+* **hetzner:** restrict cloud firewall outbound to the nftables baseline ([1712e6c](https://github.com/bruzit/infra/commit/1712e6c1718516088d27b8962aa6cf2e7093dc17))
+
 ## [0.61.0](https://github.com/bruzit/infra/compare/v0.60.0...v0.61.0) (2026-12-04)
 
 ### Features
