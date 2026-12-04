@@ -19,7 +19,7 @@ Infrastructure blueprints for workstations, home network, edge Kubernetes lab, a
 | `home-services` | Self-hosted services and their backups             | In progress | `media` (Kodi); backups not yet                           |
 | `home-web`      | Edge static hosting, CDN, domains                  | In progress | `cloud` test server (Terraform, Hetzner); hosting not yet |
 
-Status: Provisioned (whole scope converged by `playbook.yaml` or Terraform), In progress (part of the scope), Planned (not started).
+Status: Provisioned (whole scope converged by `site.yaml` or Terraform), In progress (part of the scope), Planned (not started).
 
 ## Requirements
 
@@ -56,7 +56,7 @@ ansible-galaxy collection install -r requirements.yaml
 Add the host to [`inventory.yaml`](inventory.yaml) under `workstations`, `media` or `wsl`, then run the playbook locally; it authorizes the keys from `github.com/bruzina.keys` and installs the SSH server:
 
 ```bash
-ansible-playbook -K -c local -l <host> playbook.yaml
+ansible-playbook -K -c local -l <host> site.yaml
 ```
 
 After that, run it from any controller. It reaches SSH hosts by hostname; on Ubuntu 25.10 and newer it becomes root via `sudo.ws` automatically.
@@ -82,7 +82,7 @@ gh ssh-key add ~/.ssh/id_ed25519_signing.pub --type signing -t <host>
 Copy the `.env*` files and GitHub App PEMs from an existing controller into the matching checkouts under `~/Projects`, then run `direnv allow` in each. From an existing controller, re-run the playbook on the other SSH hosts so they authorize the new key, then verify:
 
 ```bash
-ansible-playbook -K -l <host> playbook.yaml
+ansible-playbook -K -l <host> site.yaml
 ansible -m ping workstations:media
 ```
 
@@ -90,7 +90,7 @@ ansible -m ping workstations:media
 
 ### Provision Hosts
 
-Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts.yaml); the playbook clones each account's `repositories` into `~/Projects`. Roles per group, from [`playbook.yaml`](playbook.yaml):
+Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts.yaml); the playbook clones each account's `repositories` into `~/Projects`. Roles per group, from [`site.yaml`](site.yaml), which checks the tiers and imports one playbook per host class from [`playbooks/`](playbooks):
 
 | Group                            | Roles                                                                                                                                  |
 |----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
@@ -107,8 +107,8 @@ Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts
 Always limit the run with `-l`. `-K` prompts for the sudo password; without a TTY, use a password file:
 
 ```bash
-ansible-playbook -K -l <host> playbook.yaml
-ANSIBLE_BECOME_PASSWORD_FILE=~/.ansible_become ansible-playbook -l <host> playbook.yaml
+ansible-playbook -K -l <host> site.yaml
+ANSIBLE_BECOME_PASSWORD_FILE=~/.ansible_become ansible-playbook -l <host> site.yaml
 ```
 
 Host notes:
@@ -182,7 +182,7 @@ SSH in: `ssh mb@"$(terraform -chdir=terraform/hetzner output -json ipv4_address 
 The hcloud inventory plugin discovers the servers ([hetzner.hcloud: hcloud inventory plugin documentation](https://docs.ansible.com/ansible/latest/collections/hetzner/hcloud/hcloud_inventory.html)) via [`hcloud.yaml`](hcloud.yaml) with `HCLOUD_TOKEN`. Servers labeled `role=cloud` form the inventory group `cloud`; their `env` label (the Terraform workspace, i.e. the tier) sets the tier group and `bruzit_tier`. Ansible reaches them by public IPv4 as `mb` (passwordless sudo, no `-K`). `hcloud.yaml` isn't in `ansible.cfg` because it fails without a token, so pass both inventories. `TF_ENV` picks the token and so the Hetzner project; `-l 'cloud:&<env>'` guards against a mismatched `TF_ENV`, which then selects no hosts. The `Ansible` workflow converges the tier's cloud hosts after each `Terraform` apply, on pushes to `main` (`prod`) and on dispatch, after approval in the tier's environment; pull requests run it in check mode against `test`. It skips tiers without servers and connects with the environment secret `SSH_PRIVATE_KEY`. Converge locally:
 
 ```bash
-TF_ENV=test direnv exec . ansible-playbook -i inventory.yaml -i hcloud.yaml -l 'cloud:&test' playbook.yaml
+TF_ENV=test direnv exec . ansible-playbook -i inventory.yaml -i hcloud.yaml -l 'cloud:&test' site.yaml
 ```
 
 WireGuard: the hub is the server with `wireguard_hub = true` in the tfvars (label `wireguard=hub`, group `wireguard_hub`); peers are the `wireguard` group, each with `wireguard_address` and `wireguard_public_key` in `host_vars`. The preshared key per spoke is `WIREGUARD_PSK_<HUB>_<SPOKE>` in `.env`, and in the GitHub environment secrets for CI. A new peer, or a rebuilt hub, generates its key on the first run, which then fails on the missing public key; commit the printed key and run again. `wsl-beta` doesn't start the tunnel at boot: `sudo systemctl start wg-quick@wg0` outside the employer network.

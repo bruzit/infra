@@ -1,36 +1,12 @@
 ---
-- name: Check tiers
-  hosts: all
-  gather_facts: false
-  tasks:
-    - name: Assert tier
-      ansible.builtin.assert:
-        that: bruzit_tier is defined and bruzit_tier in ['dev', 'test', 'stg', 'prod']
-        fail_msg: "{{ inventory_hostname }} has no valid bruzit_tier"
-
-- name: Wait for cloud-init
-  hosts: cloud
-  gather_facts: false
-  tasks:
-    - name: Wait for SSH
-      ansible.builtin.wait_for_connection:
-      check_mode: false
-    - name: Wait for cloud-init
-      ansible.builtin.command: cloud-init status --wait
-      changed_when: false
-      check_mode: false
-      # 2: done with recoverable errors
-      failed_when: wait.rc not in [0, 2]
-      register: wait
-
 # Before any role applies the firewall, so enforce mode keeps SSH open
 - name: Provision SSH server
-  hosts: workstations:media:cloud
+  hosts: workstations
   roles:
     - role: bruzit.ansible.ssh_server
 
 - name: Provision base system
-  hosts: all:!appliances
+  hosts: workstations
   roles:
     - role: bruzit.ansible.apt
     - role: bruzit.ansible.htop
@@ -39,19 +15,19 @@
 
 # Physical Ubuntu hosts; appliances run DSM, wsl and cloud boot without a menu
 - name: Provision bootloader and /tmp
-  hosts: workstations:media
+  hosts: workstations
   roles:
     - role: bruzit.ansible.grub
       grub_timeout: 10
     - role: bruzit.ansible.tmp
 
 - name: Provision NAS mounts
-  hosts: workstations:media
+  hosts: workstations
   roles:
     - role: bruzit.ansible.nfs_client
 
 - name: Provision developer tooling
-  hosts: workstations:wsl
+  hosts: workstations
   roles:
     - role: bruzit.ansible.ansible_core
     - role: bruzit.ansible.git
@@ -73,24 +49,14 @@
     - role: bruzit.ansible.mc
 
 - name: Provision fail2ban
-  hosts: workstations:media:cloud
+  hosts: workstations
   roles:
     - role: bruzit.ansible.fail2ban
 
 - name: Provision Grafana Alloy
-  hosts: prod:!appliances
+  hosts: workstations:&prod
   roles:
     - role: bruzit.ansible.alloy
-
-- name: Provision WireGuard
-  hosts: wireguard
-  pre_tasks:
-    - name: Assert one WireGuard hub
-      ansible.builtin.assert:
-        that: groups['wireguard_hub'] | default([]) | length == 1
-        fail_msg: The hub comes from the hcloud inventory; pass -i inventory.yaml -i hcloud.yaml
-  roles:
-    - role: bruzit.ansible.wireguard
 
 - name: Provision desktop applications
   hosts: workstations
@@ -104,25 +70,7 @@
     - role: bruzit.ansible.google_chrome
     - role: bruzit.ansible.openttd
 
-- name: Provision unattended upgrades
-  hosts: media:cloud
-  roles:
-    - role: bruzit.ansible.unattended_upgrades
-      unattended_upgrades_reboot: true
-
 - name: Provision unattended upgrades without reboot
   hosts: workstations
   roles:
     - role: bruzit.ansible.unattended_upgrades
-
-- name: Provision media server
-  hosts: media
-  roles:
-    - role: bruzit.ansible.kodi_youtube
-    - role: bruzit.ansible.kodi_netflix
-
-- name: Provision WSL
-  hosts: wsl
-  roles:
-    - role: bruzit.ansible.wsl
-      wsl_default_user: "{{ accounts[0].name }}"

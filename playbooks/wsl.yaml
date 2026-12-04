@@ -1,0 +1,51 @@
+---
+- name: Provision base system
+  hosts: wsl
+  roles:
+    - role: bruzit.ansible.apt
+    - role: bruzit.ansible.htop
+    - role: bruzit.ansible.users
+      users_accounts: "{{ accounts }}"
+
+- name: Provision developer tooling
+  hosts: wsl
+  roles:
+    - role: bruzit.ansible.ansible_core
+    - role: bruzit.ansible.git
+      git_users: "{{ accounts }}"
+    - role: bruzit.ansible.claude
+    - role: bruzit.ansible.direnv
+    - role: bruzit.ansible.starship
+    - role: bruzit.ansible.gh
+      gh_users: "{{ accounts }}"
+    - role: bruzit.ansible.bitwarden_cli
+    - role: bruzit.ansible.terraform
+    - role: bruzit.ansible.nodejs
+      nodejs_major: "26"
+    - role: bruzit.ansible.docker
+      docker_users: "{{ accounts | map(attribute='name') }}"
+    - role: bruzit.ansible.jq
+    - role: bruzit.ansible.pwgen
+    - role: bruzit.ansible.yq
+    - role: bruzit.ansible.mc
+
+- name: Provision Grafana Alloy
+  hosts: wsl:&prod
+  roles:
+    - role: bruzit.ansible.alloy
+
+- name: Provision WireGuard
+  hosts: wsl:&wireguard
+  pre_tasks:
+    - name: Assert one WireGuard hub
+      ansible.builtin.assert:
+        that: groups['wireguard_hub'] | default([]) | length == 1
+        fail_msg: The hub comes from the hcloud inventory; pass -i inventory.yaml -i hcloud.yaml
+  roles:
+    - role: bruzit.ansible.wireguard
+
+- name: Provision WSL
+  hosts: wsl
+  roles:
+    - role: bruzit.ansible.wsl
+      wsl_default_user: "{{ accounts[0].name }}"
