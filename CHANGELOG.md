@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.61.0](https://github.com/bruzit/infra/compare/v0.60.0...v0.61.0) (2026-12-04)
+
+### Features
+
+* manage ci ssh key of cloud hosts in users ([702fb20](https://github.com/bruzit/infra/commit/702fb20b8f5845a4673911d51e34c441494c8f6a))
+
 ## [0.60.0](https://github.com/bruzit/infra/compare/v0.59.0...v0.60.0) (2026-12-03)
 
 ### Features
