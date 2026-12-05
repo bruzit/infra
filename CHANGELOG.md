@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.66.0](https://github.com/bruzit/infra/compare/v0.65.0...v0.66.0) (2026-12-05)
+
+### Features
+
+* install steam on pc0 and pc2 ([77c94fd](https://github.com/bruzit/infra/commit/77c94fdd6d2cc8e02bb92f7574c9515e38316a15))
+
 ## [0.65.0](https://github.com/bruzit/infra/compare/v0.64.0...v0.65.0) (2026-12-05)
 
 ### Features
