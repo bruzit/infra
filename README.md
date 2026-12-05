@@ -100,6 +100,7 @@ Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts
 | `workstations`, `media`, `cloud` | ssh_server, fail2ban                                                                                                                                                         |
 | `workstations`, `media`          | grub (10 s menu), tmp (tmpfs `/tmp`), nfs_client: `nas0` `mm` read-only; on `workstations` also `nas1` `mb`, `bruzit` read-write                                             |
 | `workstations`                   | kde (screen lock ≤ 15 min, no removable-media automount), snap, obsidian, widelands, nerd_font, vscode, vscodium, google_chrome, openttd; unattended_upgrades without reboot |
+| `pc0`, `pc2`                     | steam (Flatpak): Cities: Skylines                                                                                                                                            |
 | `media`, `cloud`                 | unattended_upgrades with automatic reboot                                                                                                                                    |
 | `media`                          | kodi_youtube, kodi_netflix: Kodi with YouTube, Netflix and InputStream Adaptive add-ons, web remote control, Avahi discovery                                                 |
 | `wsl`                            | wsl: systemd, snapd purged, Windows browser for `gh` and `xdg-open`; no nftables firewall                                                                                    |
