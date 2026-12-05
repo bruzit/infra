@@ -70,6 +70,11 @@ run "secrets" {
   }
 
   assert {
+    condition     = toset([for k, s in github_actions_environment_secret.r2_access_key_id : "${s.repository}/${s.environment}" if startswith(k, "GitHub")]) == toset([".github/prod-plan", ".github/prod", "github-organization-as-code/test-plan", "github-organization-as-code/test"])
+    error_message = "GitHub Terraform R2 credentials go to the tier-named environments."
+  }
+
+  assert {
     condition     = toset([for s in github_actions_environment_secret.cloudflare_api_token : "${s.repository}/${s.environment}"]) == toset(["infra/cloudflare-prod-plan", "martin.bruzina.cz/prod", "martin.bruzina.cz/test", "bruzit.com/prod", "bruzit.com/test"])
     error_message = "The Pages deploy tokens and the Cloudflare root's read token go to GitHub."
   }

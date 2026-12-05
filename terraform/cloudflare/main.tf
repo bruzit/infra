@@ -2,9 +2,9 @@ locals {
   buckets = toset(["github-prod", "github-test", "hetzner-test", "hetzner-prod", "cloudflare-prod"])
 
   r2_tokens = {
-    "GitHub Prod R"      = { bucket = "github-prod", write = false, repository = ".github", environment = "plan" }
-    "GitHub Prod RW"     = { bucket = "github-prod", write = true, repository = ".github", environment = "production" }
-    "GitHub Test R"      = { bucket = "github-test", write = false, repository = "github-organization-as-code", environment = "plan" }
+    "GitHub Prod R"      = { bucket = "github-prod", write = false, repository = ".github", environment = "prod-plan" }
+    "GitHub Prod RW"     = { bucket = "github-prod", write = true, repository = ".github", environment = "prod" }
+    "GitHub Test R"      = { bucket = "github-test", write = false, repository = "github-organization-as-code", environment = "test-plan" }
     "GitHub Test RW"     = { bucket = "github-test", write = true, repository = "github-organization-as-code", environment = "test" }
     "Hetzner Test R"     = { bucket = "hetzner-test", write = false, repository = "infra", environment = "test-plan" }
     "Hetzner Test RW"    = { bucket = "hetzner-test", write = true, repository = "infra", environment = "test" }
