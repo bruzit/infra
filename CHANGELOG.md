@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.64.0](https://github.com/bruzit/infra/compare/v0.63.0...v0.64.0) (2026-12-05)
+
+### Features
+
+* lock kde screen lock and automount on workstations ([512ad44](https://github.com/bruzit/infra/commit/512ad4494c7d97ec4f8f318180168681ffdd6ea7))
+
 ## [0.63.0](https://github.com/bruzit/infra/compare/v0.62.0...v0.63.0) (2026-12-04)
 
 ### Features
