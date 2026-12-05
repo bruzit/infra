@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.65.0](https://github.com/bruzit/infra/compare/v0.64.0...v0.65.0) (2026-12-05)
+
+### Features
+
+* **terraform:** deliver r2 tokens to tier-named github environments ([6eb2496](https://github.com/bruzit/infra/commit/6eb24966449aa1bd31d64f7f67b0c5cef5a1a115))
+
 ## [0.64.0](https://github.com/bruzit/infra/compare/v0.63.0...v0.64.0) (2026-12-05)
 
 ### Features
