@@ -61,6 +61,7 @@
 - name: Provision desktop applications
   hosts: workstations
   roles:
+    - role: bruzit.ansible.kde
     - role: bruzit.ansible.snap
     - role: bruzit.ansible.obsidian
     - role: bruzit.ansible.widelands
