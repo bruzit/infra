@@ -92,17 +92,17 @@ ansible -m ping workstations:media
 
 Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts.yaml); the playbook clones each account's `repositories` into `~/Projects`. Roles per group, from [`site.yaml`](site.yaml), which checks the tiers and imports one playbook per host class from [`playbooks/`](playbooks):
 
-| Group                            | Roles                                                                                                                                  |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| All but `appliances`             | apt, users                                                                                                                             |
-| `prod` but `appliances`          | alloy: node metrics and journal to Grafana Cloud                                                                                       |
-| `workstations`, `wsl`            | SSH key, git (identity, SSH commit signing, clones), claude, direnv, starship, gh, bitwarden_cli, terraform, docker, jq, pwgen, yq, mc |
-| `workstations`, `media`, `cloud` | ssh_server, fail2ban                                                                                                                   |
-| `workstations`, `media`          | grub (10 s menu), tmp (tmpfs `/tmp`), nfs_client: `nas0` `mm` read-only; on `workstations` also `nas1` `mb`, `bruzit` read-write       |
-| `workstations`                   | snap, obsidian, widelands, nerd_font, vscode, vscodium, google_chrome, openttd; unattended_upgrades without reboot                     |
-| `media`, `cloud`                 | unattended_upgrades with automatic reboot                                                                                              |
-| `media`                          | kodi_youtube, kodi_netflix: Kodi with YouTube, Netflix and InputStream Adaptive add-ons, web remote control, Avahi discovery           |
-| `wsl`                            | wsl: systemd, snapd purged, Windows browser for `gh` and `xdg-open`; no nftables firewall                                              |
+| Group                            | Roles                                                                                                                                                                        |
+|----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| All but `appliances`             | apt, users                                                                                                                                                                   |
+| `prod` but `appliances`          | alloy: node metrics and journal to Grafana Cloud                                                                                                                             |
+| `workstations`, `wsl`            | SSH key, git (identity, SSH commit signing, clones), claude, direnv, starship, gh, bitwarden_cli, terraform, docker, jq, pwgen, yq, mc                                       |
+| `workstations`, `media`, `cloud` | ssh_server, fail2ban                                                                                                                                                         |
+| `workstations`, `media`          | grub (10 s menu), tmp (tmpfs `/tmp`), nfs_client: `nas0` `mm` read-only; on `workstations` also `nas1` `mb`, `bruzit` read-write                                             |
+| `workstations`                   | kde (screen lock ≤ 15 min, no removable-media automount), snap, obsidian, widelands, nerd_font, vscode, vscodium, google_chrome, openttd; unattended_upgrades without reboot |
+| `media`, `cloud`                 | unattended_upgrades with automatic reboot                                                                                                                                    |
+| `media`                          | kodi_youtube, kodi_netflix: Kodi with YouTube, Netflix and InputStream Adaptive add-ons, web remote control, Avahi discovery                                                 |
+| `wsl`                            | wsl: systemd, snapd purged, Windows browser for `gh` and `xdg-open`; no nftables firewall                                                                                    |
 
 Always limit the run with `-l`. `-K` prompts for the sudo password; without a TTY, use a password file:
 
