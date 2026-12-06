@@ -6,7 +6,6 @@ claude_settings:
       source:
         source: github
         repo: anthropics/claude-plugins-official
-        ref: e599fbcef8b361848e833ec5e3f5de10f450dac7
     bruzit-internal:
       source:
         source: github
