@@ -7,7 +7,13 @@ claude_settings:
         source: github
         repo: anthropics/claude-plugins-official
         ref: e599fbcef8b361848e833ec5e3f5de10f450dac7
+    bruzit-internal:
+      source:
+        source: github
+        repo: bruzit/claude-plugins-internal
+        ref: v0
   enabledPlugins:
+    genops@bruzit-internal: true
     superpowers@claude-plugins-official: true
     mattpocock-skills@claude-plugins-official: true
   statusLine:
