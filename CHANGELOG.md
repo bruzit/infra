@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.67.1](https://github.com/bruzit/infra/compare/v0.67.0...v0.67.1) (2026-12-06)
+
+### Bug Fixes
+
+* **claude:** unpin official plugin marketplace ([bac9b22](https://github.com/bruzit/infra/commit/bac9b22d2576100de92bc0f10f989edbd887bf3f))
+
 ## [0.67.0](https://github.com/bruzit/infra/compare/v0.66.0...v0.67.0) (2026-12-06)
 
 ### Features
