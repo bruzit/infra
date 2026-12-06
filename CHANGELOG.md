@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.68.0](https://github.com/bruzit/infra/compare/v0.67.1...v0.68.0) (2026-12-06)
+
+### Features
+
+* **claude:** add bruzit marketplace with finance ([af1d9e7](https://github.com/bruzit/infra/commit/af1d9e78795c69c7b08d858bbffba732980994df))
+
 ## [0.67.1](https://github.com/bruzit/infra/compare/v0.67.0...v0.67.1) (2026-12-06)
 
 ### Bug Fixes
