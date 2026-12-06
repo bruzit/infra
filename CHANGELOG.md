@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.67.0](https://github.com/bruzit/infra/compare/v0.66.0...v0.67.0) (2026-12-06)
+
+### Features
+
+* **claude:** add bruzit-internal marketplace with genops ([8684f44](https://github.com/bruzit/infra/commit/8684f4460ed7b7d789725e57f7f2c67712623f50))
+
 ## [0.66.0](https://github.com/bruzit/infra/compare/v0.65.0...v0.66.0) (2026-12-05)
 
 ### Features
