@@ -1,1 +1,4 @@
---- {}
+---
+# Kubernetes manifests reconciled by Argo CD, not Ansible content
+exclude_paths:
+  - kubernetes/

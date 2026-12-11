@@ -1,0 +1,20 @@
+---
+# Applied once by Ansible (bruzit.ansible.argocd); everything under kubernetes/apps follows from it
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: apps
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  source:
+    repoURL: https://github.com/bruzit/infra.git
+    targetRevision: main
+    path: kubernetes/apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
