@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.69.0](https://github.com/bruzit/infra/compare/v0.68.0...v0.69.0) (2026-12-11)
+
+### Features
+
+* run k3s, argo cd and home assistant on pc1 ([d504c9d](https://github.com/bruzit/infra/commit/d504c9dc573e0f3d7c8474b0247bedb3c4597b15))
+
 ## [0.68.0](https://github.com/bruzit/infra/compare/v0.67.1...v0.68.0) (2026-12-06)
 
 ### Features
