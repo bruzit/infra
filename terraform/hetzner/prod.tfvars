@@ -22,4 +22,25 @@ zones = {
     "key1.wedos-dkim._domainkey CNAME" = ["key1.dkim-we.wedos.net."]
     "key2.wedos-dkim._domainkey CNAME" = ["key2.dkim-we.wedos.net."]
   }
+  "bruzina.com" = {
+    "@ MX"       = ["0 ."]
+    "@ TXT"      = ["\"v=spf1 -all\""]
+    "_dmarc TXT" = ["\"v=DMARC1; p=reject\""]
+  }
+  "bruzinovi.cz" = {}
+  "bruzit.cz" = {
+    "@ MX"       = ["0 ."]
+    "@ TXT"      = ["\"v=spf1 -all\""]
+    "_dmarc TXT" = ["\"v=DMARC1; p=reject\""]
+  }
+  "cronobot.com" = {
+    "@ MX"       = ["0 ."]
+    "@ TXT"      = ["\"v=spf1 -all\""]
+    "_dmarc TXT" = ["\"v=DMARC1; p=reject\""]
+  }
+  "xebis.com" = {
+    "@ MX"       = ["0 ."]
+    "@ TXT"      = ["\"v=spf1 -all\""]
+    "_dmarc TXT" = ["\"v=DMARC1; p=reject\""]
+  }
 }
