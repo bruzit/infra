@@ -44,7 +44,16 @@ Tier groups set `bruzit_tier`: `test` (`pc0`, `pc3`, `cloud0`), `prod` (the rest
 
 ### Bootstrap
 
-On a fresh system, install git and Ansible, then clone over HTTPS into `~/Projects`; the `git` role skips existing clones. apt ships ansible-core 2.20 from Ubuntu 26.04; on 24.04, use `pipx install ansible`.
+On a Kubuntu workstation installed with LUKS, [`install/bruzit-bootstrap`](install/bruzit-bootstrap) replaces the manual steps after the first boot: upgrades, drivers, firmware, TPM enrolment, both playbook runs and the LUKS recovery key. Download it at a reviewed commit, read it, then run it as your user; re-run it after each stage until it reports done:
+
+```bash
+wget https://raw.githubusercontent.com/bruzit/infra/<commit>/install/bruzit-bootstrap
+less bruzit-bootstrap
+chmod +x bruzit-bootstrap
+./bruzit-bootstrap
+```
+
+Otherwise, by hand: on a fresh system, install git and Ansible, then clone over HTTPS into `~/Projects`; the `git` role skips existing clones. apt ships ansible-core 2.20 from Ubuntu 26.04; on 24.04, use `pipx install ansible`.
 
 ```bash
 sudo apt install -y git ansible-core
