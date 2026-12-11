@@ -1,0 +1,17 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: home-assistant
+resources:
+  - namespace.yaml
+  - service.yaml
+  - statefulset.yaml
+configMapGenerator:
+  - name: home-assistant-configuration
+    files:
+      - configuration.yaml
+images:
+  - name: home-assistant
+    newName: ghcr.io/home-assistant/home-assistant
+    newTag: 2026.12.1
+    digest: sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630

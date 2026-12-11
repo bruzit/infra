@@ -1,0 +1,16 @@
+---
+default_config:
+
+# pc1 holds class personal only: no presence or location history
+# (a zone's state is the count of persons in it)
+recorder:
+  purge_keep_days: 10
+  exclude:
+    domains:
+      - person
+      - device_tracker
+      - zone
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

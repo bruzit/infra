@@ -14,6 +14,9 @@
 - name: Provision media servers
   ansible.builtin.import_playbook: playbooks/media.yaml
 
+- name: Provision k3s clusters
+  ansible.builtin.import_playbook: playbooks/k3s.yaml
+
 - name: Provision WSL hosts
   ansible.builtin.import_playbook: playbooks/wsl.yaml
 

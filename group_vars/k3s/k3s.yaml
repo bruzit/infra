@@ -1,0 +1,31 @@
+---
+k3s_version: v1.37.3+k3s1
+k3s_token: "{{ lookup('community.general.bitwarden', 'k3s ' ~ bruzit_tier, field='password', result_count=1) | first }}"
+k3s_config:
+  node-ip: "{{ k3s_node_ip }}"
+  flannel-iface: "{{ k3s_node_interface }}"
+  # pc1 prod cluster 172.16.0.0/16
+  cluster-cidr: 172.16.0.0/17
+  service-cidr: 172.16.128.0/18
+  cluster-dns: 172.16.128.10
+  tls-san:
+    - "{{ inventory_hostname }}"
+    - "{{ inventory_hostname }}.local"
+    - "{{ k3s_node_ip }}"
+  # Unused while Home Assistant is reached by LAN HTTP; back on with ingress and TLS
+  disable:
+    - traefik
+    - servicelb
+  kubelet-arg:
+    # Everything outside pods: OS, Kodi and k3s itself
+    - system-reserved=memory=3584Mi
+    - eviction-hard=memory.available<200Mi
+# 6443 API from the workstation, 8123 Home Assistant, 1900 SSDP discovery
+k3s_firewall_tcp_in:
+  - 6443
+  - 8123
+k3s_firewall_udp_in:
+  - 1900
+# Home Assistant integrations reach LAN devices on their own ports
+k3s_firewall_out:
+  - 192.168.1.0/24

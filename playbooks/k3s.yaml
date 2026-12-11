@@ -1,0 +1,10 @@
+---
+- name: Provision k3s server
+  hosts: k3s
+  roles:
+    - role: bruzit.ansible.k3s
+
+- name: Bootstrap Argo CD
+  hosts: k3s
+  roles:
+    - role: bruzit.ansible.argocd

@@ -2,5 +2,25 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>bruzit/.github:renovate-config"
+  ],
+  "argocd": {
+    "managerFilePatterns": [
+      "/^kubernetes/apps/.+\\.yaml$/"
+    ]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "k3s release pinned for the k3s role",
+      "managerFilePatterns": [
+        "/^group_vars/k3s/k3s\\.yaml$/"
+      ],
+      "matchStrings": [
+        "k3s_version: (?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "k3s-io/k3s",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k3s(?<build>\\d+)$"
+    }
   ]
 }

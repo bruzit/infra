@@ -1,0 +1,5 @@
+---
+# One source of truth: what Ansible bootstraps is what Argo CD then reconciles from kubernetes/
+argocd_chart_version: "{{ (lookup('ansible.builtin.file', inventory_dir ~ '/kubernetes/apps/argo-cd.yaml') | from_yaml).spec.sources[0].targetRevision }}"
+argocd_values: "{{ lookup('ansible.builtin.file', inventory_dir ~ '/kubernetes/argo-cd/values.yaml') | from_yaml }}"
+argocd_root_application: "{{ lookup('ansible.builtin.file', inventory_dir ~ '/kubernetes/root-application.yaml') | from_yaml }}"

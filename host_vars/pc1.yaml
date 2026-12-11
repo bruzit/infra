@@ -1,3 +1,5 @@
 ---
 kodi_monitor: HDMI-A-1
 kodi_audio_device: ALSA:hdmi:CARD=PCH,DEV=0|HDA Intel PCH
+k3s_node_ip: 192.168.1.152
+k3s_node_interface: enp0s31f6

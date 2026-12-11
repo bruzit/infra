@@ -14,6 +14,9 @@ all:
       hosts:
         pc1:
         pc3:
+    k3s:
+      hosts:
+        pc1:
     wsl:
       hosts:
         wsl-beta:
