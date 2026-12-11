@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/bruzit-bootstrap/stage
+repo=$HOME/Projects/infra
+host=$(hostname -s)
+
+die() { echo "bruzit-bootstrap: $*" >&2; exit 1; }
+mark() { mkdir -p "$(dirname "$state")"; echo "$1" >"$state"; }
+
+luks_devs() {
+    [ -e /etc/crypttab ] || return 0
+    sudo grep -Ev '^[[:space:]]*(#|$)' /etc/crypttab | while read -r _ src _; do
+        case "$src" in
+            UUID=*) echo "/dev/disk/by-uuid/${src#UUID=}" ;;
+            /dev/*) echo "$src" ;;
+        esac
+    done
+}
+
+slots() { sudo systemd-cryptenroll "$1" | awk 'NR > 1 { print $2 }'; }
+
+# fwupdmgr exits 2 when there is nothing to do
+fw() {
+    local rc=0
+    fwupdmgr "$@" || rc=$?
+    [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ] || die "fwupdmgr $1 failed ($rc)"
+}
+
+stage1() {
+    sudo apt-get update
+    sudo apt-get full-upgrade -y
+    sudo apt-get autoremove -y
+    sudo apt-get autoclean
+    sudo ubuntu-drivers install
+    fw refresh --force
+    fw update
+    mark 1
+    echo "Stage 1 (system) done. Reboot, then run bruzit-bootstrap again."
+    read -rp "Reboot now? [y/N] " answer
+    if [[ $answer == [yY] ]]; then sudo systemctl reboot; fi
+}
+
+stage2() {
+    local devs tpm d s
+    mapfile -t devs < <(luks_devs)
+    tpm=$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null || echo 0)
+    if [ "${#devs[@]}" -eq 0 ]; then
+        echo "Standalone host: no LUKS in /etc/crypttab, skipping TPM enrolment."
+    elif [ "$tpm" != 2 ]; then
+        echo "Passphrase host: LUKS without TPM 2.0, skipping TPM enrolment."
+    else
+        echo "TPM 2.0 host."
+        for d in "${devs[@]}"; do
+            grep -qx tpm2 <<<"$(slots "$d")" || { sudo enroll-tpm; break; }
+        done
+        for d in "${devs[@]}"; do
+            s=$(slots "$d")
+            if ! grep -qx password <<<"$s" || ! grep -qx tpm2 <<<"$s"; then
+                die "$d lacks a password or tpm2 slot"
+            fi
+        done
+    fi
+    sudo apt-get install -y git ansible-core
+    [ -d "$repo/.git" ] || git clone https://github.com/bruzit/infra.git "$repo"
+    cd "$repo"
+    ansible-galaxy collection install -r requirements.yaml
+    ansible-inventory --host "$host" >/dev/null 2>&1 || die "$host is not in inventory.yaml"
+    ansible-playbook -K -c local -l "$host" site.yaml --skip-tags alloy
+    mark 2
+    echo "Stage 2 (encryption, Ansible run 1) done. Run bruzit-bootstrap again."
+}
+
+stage3() {
+    local devs item id key
+    cd "$repo"
+    if [ "$(bw status | jq -r .status)" = unauthenticated ]; then
+        BW_SESSION=$(bw login --raw)
+    else
+        BW_SESSION=$(bw unlock --raw)
+    fi
+    export BW_SESSION
+    trap 'bw lock >/dev/null' EXIT
+    bw sync
+    ansible-playbook -K -c local -l "$host" site.yaml
+    mapfile -t devs < <(luks_devs)
+    if [ "${#devs[@]}" -gt 0 ] && ! grep -qx recovery <<<"$(slots "${devs[0]}")"; then
+        item=$(bw get item "$host LUKS") || die "Bitwarden item '$host LUKS' not found"
+        [ "$(jq -r .name <<<"$item")" = "$host LUKS" ] || die "Bitwarden item '$host LUKS' not found"
+        id=$(jq -r .id <<<"$item")
+        # The key goes to stdout; SYSTEMD_COLORS=0 suppresses its QR code on stderr
+        key=$(sudo env SYSTEMD_COLORS=0 systemd-cryptenroll --recovery-key "${devs[0]}")
+        KEY=$key jq '.notes = ((.notes // "") + "\nLUKS recovery key: " + env.KEY)' <<<"$item" |
+            bw encode | bw edit item "$id" >/dev/null ||
+            die "saving the recovery key failed; run: sudo systemd-cryptenroll --wipe-slot=recovery ${devs[0]}, then bruzit-bootstrap"
+        unset key
+        echo "Recovery key enrolled on ${devs[0]} and saved to '$host LUKS'."
+    fi
+    mark 3
+    echo "Stage 3 (Bitwarden, full run, recovery key) done. Continue with README § Controller."
+}
+
+case $(cat "$state" 2>/dev/null || echo 0) in
+    0) stage1 ;;
+    1) stage2 ;;
+    2) stage3 ;;
+    *) echo "All stages done." ;;
+esac

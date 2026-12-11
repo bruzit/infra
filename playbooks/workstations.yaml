@@ -55,6 +55,7 @@
 
 - name: Provision Grafana Alloy
   hosts: workstations:&prod
+  tags: alloy
   roles:
     - role: bruzit.ansible.alloy
 
