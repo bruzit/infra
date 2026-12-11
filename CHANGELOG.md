@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.70.0](https://github.com/bruzit/infra/compare/v0.69.0...v0.70.0) (2026-12-11)
+
+### Features
+
+* **install:** add bruzit-bootstrap for post-first-boot setup ([57a5b25](https://github.com/bruzit/infra/commit/57a5b2518a1a9291bb3e11c6e48cbb0d76e613f8))
+
 ## [0.69.0](https://github.com/bruzit/infra/compare/v0.68.0...v0.69.0) (2026-12-11)
 
 ### Features
