@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.70.1](https://github.com/bruzit/infra/compare/v0.70.0...v0.70.1) (2026-12-11)
+
+### Bug Fixes
+
+* **wireguard:** update cloud0 public key after recreation ([c0b6cdc](https://github.com/bruzit/infra/commit/c0b6cdc40442d89b9e92a7573504d81e4ea4e35e))
+
 ## [0.70.0](https://github.com/bruzit/infra/compare/v0.69.0...v0.70.0) (2026-12-11)
 
 ### Features
