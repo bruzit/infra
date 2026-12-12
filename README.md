@@ -126,7 +126,7 @@ Host notes:
 - `workstations`, `media`: NAS shares mount under `/mnt/<nas>/<share>` on first access. Set up the NFS exports by hand in DSM, restricted to these hosts.
 - `media`: set the Kodi web server password as `KODI_WEBSERVER_PASSWORD` in `.env`. `pc1` outputs to its `HDMI-A-1` TV with HDMI audio.
 - `cloud`: `users` keeps only the GitHub keys and the CI key `bruzit-infra-ci` ([`group_vars/cloud/users.yaml`](group_vars/cloud/users.yaml)); keep it in step with `terraform/hetzner/main.tf`.
-- `prod`: Grafana Cloud stack endpoints for Alloy are in [`group_vars/prod/alloy.yaml`](group_vars/prod/alloy.yaml). Each host pushes with its own token, the Bitwarden secure note `Grafana Cloud <host>`, read with `BW_SESSION` set. Create it by hand in the Grafana Cloud access policy `hosts` (scopes `metrics:write`, `logs:write`), named after the host, expiring after 1 year.
+- `prod`: Grafana Cloud stack endpoints for Alloy are in [`group_vars/prod/alloy.yaml`](group_vars/prod/alloy.yaml). Each host pushes with its own token, the Bitwarden secure note `Grafana Cloud Token <host>`, read with `BW_SESSION` set. Create it by hand in the Grafana Cloud access policy `hosts` (scopes `metrics:write`, `logs:write`), named after the host, expiring after 1 year.
 - `wsl`: after the first run, run `wsl --shutdown` from Windows. `ansible.builtin.reboot` refuses local connections, so keep `system_reboot_when_needed` false and reboot by hand after kernel upgrades. `wsl-beta` resolves DNS via the WSL NAT gateway. I deliberately skip the default-deny inbound nftables firewall here: WSL NAT exposes the host only to Windows, whose firewall applies, so the `nftables` role is off on WSL by default.
 
 ### Claude Code Status Line

@@ -3,4 +3,4 @@ alloy_metrics_url: https://prometheus-prod-72-prod-eu-west-4.grafana.net/api/pro
 alloy_metrics_username: "3811019"
 alloy_logs_url: https://logs-prod-050-prod-eu-west-4.grafana.net/loki/api/v1/push
 alloy_logs_username: "1901176"
-alloy_token: "{{ lookup('community.general.bitwarden', 'Grafana Cloud ' ~ inventory_hostname, field='notes', result_count=1) | first }}"
+alloy_token: "{{ lookup('community.general.bitwarden', 'Grafana Cloud Token ' ~ inventory_hostname, field='notes', result_count=1) | first }}"
