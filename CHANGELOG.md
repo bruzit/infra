@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.72.0](https://github.com/bruzit/infra/compare/v0.71.0...v0.72.0) (2026-12-12)
+
+### ⚠ BREAKING CHANGES
+
+* **alloy:** read grafana cloud token from item grafana cloud token <host>
+
+### Features
+
+* **alloy:** read grafana cloud token from item grafana cloud token <host> ([9f7e6b5](https://github.com/bruzit/infra/commit/9f7e6b5b8e9bfd93e33bd0f41050b140ad94f76e))
+
 ## [0.71.0](https://github.com/bruzit/infra/compare/v0.70.1...v0.71.0) (2026-12-12)
 
 ### Features
