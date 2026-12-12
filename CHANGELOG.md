@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.74.0](https://github.com/bruzit/infra/compare/v0.73.0...v0.74.0) (2026-12-12)
+
+### Features
+
+* install krusader on workstations ([81f10bd](https://github.com/bruzit/infra/commit/81f10bd4cabaadc8d2e4fb664d14e126e2a1e06c))
+
 ## [0.73.0](https://github.com/bruzit/infra/compare/v0.72.0...v0.73.0) (2026-12-12)
 
 ### Features
