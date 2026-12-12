@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.77.0](https://github.com/bruzit/infra/compare/v0.76.0...v0.77.0) (2026-12-12)
+
+### Features
+
+* install kget on workstations ([8973cef](https://github.com/bruzit/infra/commit/8973cef84ce9638352c05034b2fd2532bd2d8e44))
+
 ## [0.76.0](https://github.com/bruzit/infra/compare/v0.75.0...v0.76.0) (2026-12-12)
 
 ### Features
