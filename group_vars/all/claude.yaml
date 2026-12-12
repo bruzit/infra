@@ -1,4 +1,6 @@
 ---
 # Preferences stay with /config; deliberate exception: the status line (claude/statusline).
 claude_default_agents_view: true
+claude_trusted_directories:
+  - "{{ ansible_facts['env']['HOME'] }}/Projects"
 claude_statusline_src: "{{ inventory_dir }}/claude/statusline"
