@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.73.0](https://github.com/bruzit/infra/compare/v0.72.0...v0.73.0) (2026-12-12)
+
+### Features
+
+* **claude:** trust ~/projects and its repos ([cd81f05](https://github.com/bruzit/infra/commit/cd81f052385831cb70d11f83ba49120834962269))
+
 ## [0.72.0](https://github.com/bruzit/infra/compare/v0.71.0...v0.72.0) (2026-12-12)
 
 ### ⚠ BREAKING CHANGES
