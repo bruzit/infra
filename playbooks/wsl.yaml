@@ -28,6 +28,7 @@
     - role: bruzit.ansible.pwgen
     - role: bruzit.ansible.yq
     - role: bruzit.ansible.mc
+    - role: bruzit.ansible.tmux
 
 - name: Provision Grafana Alloy
   hosts: wsl:&prod
