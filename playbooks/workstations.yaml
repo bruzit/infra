@@ -67,6 +67,7 @@
     - role: bruzit.ansible.krusader
     - role: bruzit.ansible.kdiff3
     - role: bruzit.ansible.kget
+    - role: bruzit.ansible.krename
     - role: bruzit.ansible.snap
     - role: bruzit.ansible.obsidian
     - role: bruzit.ansible.widelands
