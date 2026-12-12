@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.76.0](https://github.com/bruzit/infra/compare/v0.75.0...v0.76.0) (2026-12-12)
+
+### Features
+
+* install kdiff3 on workstations ([1285468](https://github.com/bruzit/infra/commit/1285468a1ddb74fa8997e040bb23b1c241b58132))
+
 ## [0.75.0](https://github.com/bruzit/infra/compare/v0.74.0...v0.75.0) (2026-12-12)
 
 ### Features
