@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.75.0](https://github.com/bruzit/infra/compare/v0.74.0...v0.75.0) (2026-12-12)
+
+### Features
+
+* install tmux on workstations and wsl ([908e335](https://github.com/bruzit/infra/commit/908e33590d89d6cf07cc8a4d5e074c8778f87184))
+
 ## [0.74.0](https://github.com/bruzit/infra/compare/v0.73.0...v0.74.0) (2026-12-12)
 
 ### Features
