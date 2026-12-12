@@ -47,6 +47,7 @@
     - role: bruzit.ansible.pwgen
     - role: bruzit.ansible.yq
     - role: bruzit.ansible.mc
+    - role: bruzit.ansible.tmux
 
 - name: Provision fail2ban
   hosts: workstations
