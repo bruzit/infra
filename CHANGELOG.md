@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.71.0](https://github.com/bruzit/infra/compare/v0.70.1...v0.71.0) (2026-12-12)
+
+### Features
+
+* **terraform:** add dns zones for mail-less kept domains ([6e07e78](https://github.com/bruzit/infra/commit/6e07e784a93b6538fab0b336914f1be379c5d19d))
+
 ## [0.70.1](https://github.com/bruzit/infra/compare/v0.70.0...v0.70.1) (2026-12-11)
 
 ### Bug Fixes
