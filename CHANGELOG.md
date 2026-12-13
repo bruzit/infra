@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.80.0](https://github.com/bruzit/infra/compare/v0.79.3...v0.80.0) (2026-12-13)
+
+### Features
+
+* **kde:** set kde user for workstations ([169735b](https://github.com/bruzit/infra/commit/169735b87228ce30bb00d9fa6883a0f84d328962))
+
 ## [0.79.3](https://github.com/bruzit/infra/compare/v0.79.2...v0.79.3) (2026-12-13)
 
 ### Bug Fixes
