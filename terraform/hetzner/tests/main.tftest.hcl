@@ -125,6 +125,14 @@ run "prod" {
     }
   }
 
+  override_resource {
+    target = hcloud_zone.zone
+  }
+
+  override_resource {
+    target = hcloud_zone_rrset.rrset
+  }
+
   assert {
     condition     = length(hcloud_server.cloud) == 0 && length(hcloud_firewall.cloud) == 0 && length(hcloud_ssh_key.github) == 0
     error_message = "prod has no servers, so no firewalls or SSH keys."

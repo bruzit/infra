@@ -27,3 +27,15 @@ resource "hcloud_zone_rrset" "rrset" {
   type    = each.value.type
   records = [for value in each.value.records : { value = value }]
 }
+
+import {
+  for_each = var.zones
+  to       = hcloud_zone.zone[each.key]
+  id       = each.key
+}
+
+import {
+  for_each = local.rrsets
+  to       = hcloud_zone_rrset.rrset[each.key]
+  id       = "${each.value.zone}/${each.value.name}/${each.value.type}"
+}
