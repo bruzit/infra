@@ -90,7 +90,7 @@ stage3() {
         id=$(jq -r .id <<<"$item")
         # The key goes to stdout; SYSTEMD_COLORS=0 suppresses its QR code on stderr
         key=$(sudo env SYSTEMD_COLORS=0 systemd-cryptenroll --recovery-key "${devs[0]}")
-        KEY=$key jq '.notes = ((.notes // "") + "\nLUKS recovery key: " + env.KEY)' <<<"$item" |
+        KEY=$key jq '.fields = ((.fields // []) + [{name: "Recovery Key", value: env.KEY, type: 1}])' <<<"$item" |
             bw encode | bw edit item "$id" >/dev/null ||
             die "saving the recovery key failed; run: sudo systemd-cryptenroll --wipe-slot=recovery ${devs[0]}, then bruzit-bootstrap"
         unset key
