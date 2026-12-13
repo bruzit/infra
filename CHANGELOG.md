@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.79.1](https://github.com/bruzit/infra/compare/v0.79.0...v0.79.1) (2026-12-13)
+
+### Bug Fixes
+
+* **cloud:** stop cloud-init boot refresh on renamed nic ([f202b9f](https://github.com/bruzit/infra/commit/f202b9f5752a8bf797a8dfac6c9368147da9e588))
+
 ## [0.79.0](https://github.com/bruzit/infra/compare/v0.78.0...v0.79.0) (2026-12-13)
 
 ### Features
