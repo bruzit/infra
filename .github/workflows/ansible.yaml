@@ -3,7 +3,10 @@ name: Ansible
 
 on:
   pull_request:
-    paths: &paths
+  push:
+    branches:
+      - main
+    paths:
       - ansible.cfg
       - group_vars/**
       - hcloud.yaml
@@ -13,10 +16,6 @@ on:
       - requirements.yaml
       - site.yaml
       - .github/workflows/ansible.yaml
-  push:
-    branches:
-      - main
-    paths: *paths
   workflow_call:
     inputs:
       tier:
@@ -44,8 +43,31 @@ env:
   MASK_IPS: 's/\b[1-9][0-9]{0,2}(\.[0-9]{1,3}){3}\b/<ipv4>/g; s/\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){2,7}(\/[0-9]+)?/<ipv6>/gi'
 
 jobs:
+  gate:
+    name: Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.changes.outputs.run }}
+    steps:
+      - name: Detect Ansible inputs
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+          run=false
+          grep -qE -e '^(ansible\.cfg|group_vars/|hcloud\.yaml|host_vars/|inventory\.yaml|playbooks/)' \
+            -e '^(requirements\.yaml|site\.yaml|\.github/workflows/ansible\.yaml)' <<<"$files" && run=true
+          echo "run=$run" >>"$GITHUB_OUTPUT"
+
   check:
     name: Check (${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }})
+    needs: gate
+    if: always() && (github.event_name != 'pull_request' || needs.gate.outputs.run == 'true')
     environment: ${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}-plan
     runs-on: ubuntu-latest
     outputs:
@@ -85,7 +107,7 @@ jobs:
   apply:
     name: Apply
     needs: check
-    if: github.event_name != 'pull_request' && needs.check.outputs.hosts != '0'
+    if: always() && github.event_name != 'pull_request' && needs.check.result == 'success' && needs.check.outputs.hosts != '0'
     environment: ${{ inputs.tier || github.event_name == 'push' && 'prod' || 'test' }}
     runs-on: ubuntu-latest
     concurrency:
@@ -106,3 +128,13 @@ jobs:
           echo "ANSIBLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/id_ed25519" >>"$GITHUB_ENV"
       - name: Ansible apply
         run: ansible-playbook -i inventory.yaml -i hcloud.yaml -l "cloud:&$TIER" site.yaml 2>&1 | sed -E "$MASK_IPS"
+
+  required:
+    name: Required (Ansible)
+    needs: [gate, check]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-slim
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
