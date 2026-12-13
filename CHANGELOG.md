@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.79.3](https://github.com/bruzit/infra/compare/v0.79.2...v0.79.3) (2026-12-13)
+
+### Bug Fixes
+
+* **install:** store luks recovery key in hidden field ([383b314](https://github.com/bruzit/infra/commit/383b314bcf33688f03c51b82b28e18d2b2521be0))
+
 ## [0.79.2](https://github.com/bruzit/infra/compare/v0.79.1...v0.79.2) (2026-12-13)
 
 ### Bug Fixes
