@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.79.2](https://github.com/bruzit/infra/compare/v0.79.1...v0.79.2) (2026-12-13)
+
+### Bug Fixes
+
+* **ci:** grant pull-requests read to the chained ansible workflow ([4e1b54e](https://github.com/bruzit/infra/commit/4e1b54e376fde83600288b9d45950699fa85dcba))
+
 ## [0.79.1](https://github.com/bruzit/infra/compare/v0.79.0...v0.79.1) (2026-12-13)
 
 ### Bug Fixes
