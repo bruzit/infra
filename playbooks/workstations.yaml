@@ -70,6 +70,7 @@
     - role: bruzit.ansible.krename
     - role: bruzit.ansible.snap
     - role: bruzit.ansible.obsidian
+    - role: bruzit.ansible.thunderbird
     - role: bruzit.ansible.widelands
     - role: bruzit.ansible.nerd_font
     - role: bruzit.ansible.vscode
