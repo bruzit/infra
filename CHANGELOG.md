@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.78.0](https://github.com/bruzit/infra/compare/v0.77.0...v0.78.0) (2026-12-13)
+
+### Features
+
+* install krename on workstations ([b38de1e](https://github.com/bruzit/infra/commit/b38de1ec0e461e2c10c6f78278dac11b51ad4ed7))
+
 ## [0.77.0](https://github.com/bruzit/infra/compare/v0.76.0...v0.77.0) (2026-12-12)
 
 ### Features
