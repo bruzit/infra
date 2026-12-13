@@ -7,7 +7,7 @@
       ansible.builtin.wait_for_connection:
       check_mode: false
     - name: Wait for cloud-init
-      ansible.builtin.command: cloud-init status --wait
+      ansible.builtin.command: cloud-init status --wait --long
       changed_when: false
       check_mode: false
       # 2: done with recoverable errors
