@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.79.0](https://github.com/bruzit/infra/compare/v0.78.0...v0.79.0) (2026-12-13)
+
+### Features
+
+* install thunderbird on workstations ([32d3aa4](https://github.com/bruzit/infra/commit/32d3aa49c9654705161b343ca0e28df59411240a))
+
 ## [0.78.0](https://github.com/bruzit/infra/compare/v0.77.0...v0.78.0) (2026-12-13)
 
 ### Features
