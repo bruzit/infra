@@ -84,8 +84,11 @@ resource "hcloud_server" "cloud" {
   labels       = merge({ role = "cloud", env = terraform.workspace }, each.value.wireguard_hub ? { wireguard = "hub" } : {})
 
   user_data = "#cloud-config\n${yamlencode({
-    disable_root = true
-    ssh_pwauth   = false
+    disable_root   = true
+    ssh_pwauth     = false
+    package_update = true
+    # The Hetzner datasource refreshes on boot via the first-boot NIC name (enp1s0), gone after set-name eth0
+    updates = { network = { when = ["boot-new-instance"] } }
     users = [{
       name                = "mb"
       sudo                = "ALL=(ALL) NOPASSWD:ALL"
