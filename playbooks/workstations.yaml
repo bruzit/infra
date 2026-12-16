@@ -1,4 +1,16 @@
 ---
+# First, so a failing host stays unchanged; media hosts are exempt (pc1 gets no certificate updates, pc3 is legacy BIOS)
+- name: Check Secure Boot
+  hosts: workstations:!pc0:!pc2
+  gather_facts: false
+  tasks:
+    - name: Assert Secure Boot
+      ansible.builtin.command: mokutil --sb-state
+      register: secure_boot
+      changed_when: false
+      check_mode: false
+      failed_when: secure_boot.stdout != 'SecureBoot enabled'
+
 # Before any role applies the firewall, so enforce mode keeps SSH open
 - name: Provision SSH server
   hosts: workstations
