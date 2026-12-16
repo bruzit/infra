@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.81.0](https://github.com/bruzit/infra/compare/v0.80.1...v0.81.0) (2026-12-16)
+
+### Features
+
+* check secure boot on workstations ([3e39105](https://github.com/bruzit/infra/commit/3e391052f2371e29f86726183987b457a5d9ec85))
+
 ## [0.80.1](https://github.com/bruzit/infra/compare/v0.80.0...v0.80.1) (2026-12-16)
 
 ### Bug Fixes
