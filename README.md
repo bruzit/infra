@@ -124,6 +124,7 @@ ANSIBLE_BECOME_PASSWORD_FILE=~/.ansible_become ansible-playbook -l <host> site.y
 
 Host notes:
 
+- `workstations` except `pc0`, `pc2`: the first play fails unless `mokutil --sb-state` prints `SecureBoot enabled`. For a host that can't, exclude it in that play's `hosts` (`workstations:!<host>`).
 - `workstations`, `media`: NAS shares mount under `/mnt/<nas>/<share>` on first access. Set up the NFS exports by hand in DSM, restricted to these hosts.
 - `media`: set the Kodi web server password as `KODI_WEBSERVER_PASSWORD` in `.env`. `pc1` outputs to its `HDMI-A-1` TV with HDMI audio.
 - `k3s`: k3s, then Argo CD, which reconciles [`kubernetes/`](kubernetes) from `main`. The server token is the Bitwarden secure note `k3s Server Token <tier>`, read with `BW_SESSION` set. Create it by hand before the first run and never change it.
