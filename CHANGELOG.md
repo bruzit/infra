@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.80.1](https://github.com/bruzit/infra/compare/v0.80.0...v0.80.1) (2026-12-16)
+
+### Bug Fixes
+
+* **k3s:** read server token from secure note k3s server token ([6f2b91b](https://github.com/bruzit/infra/commit/6f2b91b281e41aa8e327b649f64f8544a824fd9d))
+
 ## [0.80.0](https://github.com/bruzit/infra/compare/v0.79.3...v0.80.0) (2026-12-13)
 
 ### Features
