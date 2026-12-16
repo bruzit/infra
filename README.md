@@ -35,6 +35,7 @@ Status: Provisioned (whole scope converged by `site.yaml` or Terraform), In prog
 |----------------|----------------------------------------------|---------------------|
 | `workstations` | `pc0` (lab), `pc2` (backup), `pc4` (primary) | SSH                 |
 | `media`        | `pc3` (lab), `pc1`                           | SSH                 |
+| `k3s`          | `pc1`                                        | SSH                 |
 | `wsl`          | `wsl-beta` (backup)                          | Local               |
 | `cloud`        | `cloud0` (Hetzner, `hcloud.yaml`)            | SSH                 |
 | `wireguard`    | `cloud0` (hub), `wsl-beta`                   | SSH, Local          |
@@ -125,6 +126,7 @@ Host notes:
 
 - `workstations`, `media`: NAS shares mount under `/mnt/<nas>/<share>` on first access. Set up the NFS exports by hand in DSM, restricted to these hosts.
 - `media`: set the Kodi web server password as `KODI_WEBSERVER_PASSWORD` in `.env`. `pc1` outputs to its `HDMI-A-1` TV with HDMI audio.
+- `k3s`: k3s, then Argo CD, which reconciles [`kubernetes/`](kubernetes) from `main`. The server token is the Bitwarden secure note `k3s Server Token <tier>`, read with `BW_SESSION` set. Create it by hand before the first run and never change it.
 - `cloud`: `users` keeps only the GitHub keys and the CI key `bruzit-infra-ci` ([`group_vars/cloud/users.yaml`](group_vars/cloud/users.yaml)); keep it in step with `terraform/hetzner/main.tf`.
 - `prod`: Grafana Cloud stack endpoints for Alloy are in [`group_vars/prod/alloy.yaml`](group_vars/prod/alloy.yaml). Each host pushes with its own token, the Bitwarden secure note `Grafana Cloud Token <host>`, read with `BW_SESSION` set. Create it by hand in the Grafana Cloud access policy `hosts` (scopes `metrics:write`, `logs:write`), named after the host, expiring after 1 year.
 - `wsl`: after the first run, run `wsl --shutdown` from Windows. `ansible.builtin.reboot` refuses local connections, so keep `system_reboot_when_needed` false and reboot by hand after kernel upgrades. `wsl-beta` resolves DNS via the WSL NAT gateway. I deliberately skip the default-deny inbound nftables firewall here: WSL NAT exposes the host only to Windows, whose firewall applies, so the `nftables` role is off on WSL by default.
