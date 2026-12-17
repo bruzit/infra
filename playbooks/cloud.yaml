@@ -28,6 +28,13 @@
     - role: bruzit.ansible.users
       users_accounts: "{{ accounts }}"
 
+- name: Provision kernel hardening
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.coredump
+    - role: bruzit.ansible.sysctl
+    - role: bruzit.ansible.apparmor
+
 - name: Provision fail2ban
   hosts: cloud
   roles:

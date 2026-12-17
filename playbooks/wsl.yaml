@@ -7,6 +7,12 @@
     - role: bruzit.ansible.users
       users_accounts: "{{ accounts }}"
 
+- name: Provision kernel hardening
+  hosts: wsl
+  roles:
+    - role: bruzit.ansible.coredump
+    - role: bruzit.ansible.sysctl
+
 - name: Provision developer tooling
   hosts: wsl
   roles:
