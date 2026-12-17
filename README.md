@@ -81,12 +81,13 @@ Machines outside the playbook trust the hosts with `curl -fsS https://raw.github
 
 ### Controller
 
-Every `workstations` and `wsl` host is a controller, a machine that runs Ansible: `pc4` is the primary one, `pc2` and `wsl-beta` are backups. The first local run installs gh (git credential helper) and direnv, and generates the SSH key `~/.ssh/id_ed25519` and the commit signing key `~/.ssh/id_ed25519_signing`. Log in to GitHub and register both keys; if you're already logged in, run `gh auth refresh -s admin:ssh_signing_key` first:
+Every `workstations` and `wsl` host is a controller, a machine that runs Ansible: `pc4` is the primary one, `pc2` and `wsl-beta` are backups. The first local run installs gh (git credential helper) and direnv, and generates the SSH key `~/.ssh/id_ed25519` and the commit signing key `~/.ssh/id_ed25519_signing`. Log in to GitHub and register both keys; if you're already logged in, run `gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key` first:
 
 ```bash
 gh auth login -h github.com -p https -w -s admin:public_key,admin:ssh_signing_key
 gh ssh-key add ~/.ssh/id_ed25519.pub -t <host>
 gh ssh-key add ~/.ssh/id_ed25519_signing.pub --type signing -t <host>
+gh auth refresh -h github.com -r admin:public_key,admin:ssh_signing_key
 ```
 
 Copy the `.env*` files and GitHub App PEMs from an existing controller into the matching checkouts under `~/Projects`, then run `direnv allow` in each. From an existing controller, re-run the playbook on the other SSH hosts so they authorize the new key, then verify:
