@@ -26,12 +26,4 @@ claude_settings:
   attribution:
     commit: ""
     pr: ""
-  permissions:
-    deny:
-      - Read(//**/.obsidian/plugins/remotely-save/data.json)
-      - Read(//**/.env)
-      - Read(//**/.env.apply)
-      - Read(//**/.env.plan)
-      - Read(//**/.env.*.apply)
-      - Read(//**/.env.*.plan)
-      - Read(//**/*.pem)
+  permissions: "{{ claude_permissions }}"
