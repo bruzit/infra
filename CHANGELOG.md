@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.84.0](https://github.com/bruzit/infra/compare/v0.83.0...v0.84.0) (2026-12-17)
+
+### Features
+
+* **claude:** deny secret reads and ask before irreversible commands ([983c111](https://github.com/bruzit/infra/commit/983c11141c456aac5a99f178a6d2732882b1b635))
+
 ## [0.83.0](https://github.com/bruzit/infra/compare/v0.82.0...v0.83.0) (2026-12-17)
 
 ### Features
