@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.82.0](https://github.com/bruzit/infra/compare/v0.81.0...v0.82.0) (2026-12-17)
+
+### Features
+
+* **chrome:** force-install bitwarden extension on workstations ([a40b96a](https://github.com/bruzit/infra/commit/a40b96adea75f4ac50550cb4cbfabefd7f4a89da))
+
 ## [0.81.0](https://github.com/bruzit/infra/compare/v0.80.1...v0.81.0) (2026-12-16)
 
 ### Features
