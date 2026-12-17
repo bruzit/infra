@@ -125,6 +125,13 @@ ansible-playbook -K -l <host> site.yaml
 ANSIBLE_BECOME_PASSWORD_FILE=~/.ansible_become ansible-playbook -l <host> site.yaml
 ```
 
+The playbook never undoes a role dropped from a host: uninstall its software by hand, then remove its nftables rules on the host. `/etc/nftables.d` must list only roles still applied; never remove `ssh_server.nft`, in `enforce` mode that locks SSH out.
+
+```bash
+ls /etc/nftables.d
+sudo rm /etc/nftables.d/<role>.nft && sudo nft -f /etc/nftables.conf
+```
+
 Host notes:
 
 - `workstations` except `pc0`, `pc2`: the first play fails unless `mokutil --sb-state` prints `SecureBoot enabled`. For a host that can't, exclude it in that play's `hosts` (`workstations:!<host>`).
