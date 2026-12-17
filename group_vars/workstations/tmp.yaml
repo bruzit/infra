@@ -1,0 +1,3 @@
+---
+# The claude role, go test and do-release-upgrade run programs from /tmp
+tmp_noexec: false
