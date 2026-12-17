@@ -9,6 +9,8 @@
 
 Infrastructure blueprints for workstations, home network, edge Kubernetes lab, and self-hosted services, provisioned with Ansible and Terraform under GitOps.
 
+Maturity: `v0`, best-effort support.
+
 ## Features
 
 | Blueprint       | Scope                                              | Status      | Provisioned                                               |
