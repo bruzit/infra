@@ -4,3 +4,54 @@ claude_default_agents_view: true
 claude_trusted_directories:
   - "{{ ansible_facts['env']['HOME'] }}/Projects"
 claude_statusline_src: "{{ inventory_dir }}/claude/statusline"
+# Only for groups without their own claude_settings: Ansible replaces dicts, it does not merge them.
+# A group that overrides claude_settings sets permissions to claude_permissions itself.
+claude_settings:
+  permissions: "{{ claude_permissions }}"
+# Agent rules, not a security boundary: limits in README.md, Claude Code Permissions.
+claude_permissions:
+  deny:
+    # Secrets
+    - Bash(bw *)
+    - Bash(env)
+    - Bash(printenv *)
+    - Bash(direnv exec * env)
+    - Bash(direnv exec * printenv*)
+    - Read(//**/.env)
+    - Read(//**/.env.*apply)
+    - Read(//**/.env.*plan)
+    - Read(//**/*.pem)
+    - Read(//**/*.tfstate*)
+    - Read(//**/.obsidian/plugins/remotely-save/data.json)
+    - Read(//**/Secrets/**)
+    # Terraform: state, show and output print secrets, apply and destroy change infrastructure
+    - Bash(terraform* state *)
+    - Bash(terraform* show*)
+    - Bash(terraform* output)
+    - Bash(terraform* output *)
+    - Bash(terraform* apply*)
+    - Bash(terraform* destroy*)
+    - Bash(direnv exec * terraform* state *)
+    - Bash(direnv exec * terraform* show*)
+    - Bash(direnv exec * terraform* output*)
+    - Bash(direnv exec * terraform* apply*)
+    - Bash(direnv exec * terraform* destroy*)
+  ask:
+    # Ansible against hosts
+    - Bash(ansible-playbook *)
+    - Bash(direnv exec * ansible-playbook *)
+    - Bash(gh pr merge *)
+    - Bash(gh workflow run *)
+    # gh api: any explicit method, fields on a REST path (implicit POST), a body, GraphQL mutations
+    - Bash(gh api *-X*)
+    - Bash(gh api *--method*)
+    - Bash(gh api */* -f *=*)
+    - Bash(gh api */* -F *=*)
+    - Bash(gh api */* --*field*=*)
+    - Bash(gh api *--input*)
+    - Bash(gh api graphql *mutation*)
+    # Push to the default branch, also as git -C or git -c
+    - Bash(git *push *origin main*)
+    - Bash(git *push *origin +main*)
+    - Bash(git *push *:main*)
+    - Bash(git *push *refs/heads/main*)

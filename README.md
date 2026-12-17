@@ -178,6 +178,19 @@ The playbook installs [`claude/statusline`](claude/statusline) as `~/.claude/sta
 
 On a narrow terminal, it drops token counts first, then the 7-day reset time, cache miss cause and spend reset time; the right segment drops the pull request label, then moves to a third row.
 
+### Claude Code Permissions
+
+`claude_permissions` in [`group_vars/all/claude.yaml`](group_vars/all/claude.yaml) holds the agent permission rules. The playbook writes them to `~/.claude/settings.json` on every host with the `claude` role. A group with its own `claude_settings`, such as `wsl`, sets `permissions` to `claude_permissions`. The role replaces lists, so the next run drops a deny or ask rule added by hand.
+
+- Denied, secrets: `bw`, `env`, `printenv` (also through `direnv exec`), `terraform state`, `show` and `output`, reads of `.env` files, PEMs, Terraform state and `Secrets` directories.
+- Denied, changes to infrastructure: `terraform apply` and `destroy`. Run them in your own terminal.
+- Ask first: `ansible-playbook`, `gh pr merge`, `gh workflow run`, `gh api` writes, push to `main`.
+
+The rules match command text. They stop the usual form of a command and are [not a security boundary](https://code.claude.com/docs/en/permissions#bash-rule-limits):
+
+- Not matched: the same program started another way (`bash -c`, `gh -R <repo> pr merge`), `gh api` fields before the path or attached to the flag (`-fkey=value`), a bare `git push` on `main`, a script that reads a denied file.
+- Matched by accident: a rule also sees the whole compound command, so a command that starts with `terraform` and has the word `state`, `show`, `output`, `apply` or `destroy` later, such as `terraform plan | grep output` or `terraform fmt && git commit -m "show the plan"`, is denied. Run the commands separately. `gh api --method GET` asks; put the parameters in the URL (`?key=value`).
+
 ### Cloud
 
 [`terraform/hetzner/`](terraform/hetzner) manages one Terraform workspace per tier, each in its own Hetzner Cloud project ("BruzIT Test", "BruzIT Prod"), with the tier's resources in `<tier>.tfvars`. `test` has server `cloud0` (`cx23`, `hel1`, Ubuntu 26.04), a firewall allowing only SSH (22/tcp, key-only) and ICMP inbound and, as the host nftables baseline, only DNS (53, 853/tcp), HTTP(S), NTP (123/udp, NTS 4460/tcp) and ICMP outbound, and an SSH key per key on `github.com/bruzina.keys`, plus the CI key `bruzit-infra-ci` (private half in the environment secret `SSH_PRIVATE_KEY` and the Bitwarden secure note `SSH CI bruzit/infra`).
