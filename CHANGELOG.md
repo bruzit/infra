@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.83.0](https://github.com/bruzit/infra/compare/v0.82.0...v0.83.0) (2026-12-17)
+
+### Features
+
+* **playbook:** provision kernel hardening ([32a900a](https://github.com/bruzit/infra/commit/32a900ae7b6017900b6220926a035f7dd61722c2))
+
 ## [0.82.0](https://github.com/bruzit/infra/compare/v0.81.0...v0.82.0) (2026-12-17)
 
 ### Features
