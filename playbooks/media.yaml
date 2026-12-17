@@ -26,6 +26,13 @@
   roles:
     - role: bruzit.ansible.nfs_client
 
+- name: Provision kernel hardening
+  hosts: media
+  roles:
+    - role: bruzit.ansible.coredump
+    - role: bruzit.ansible.sysctl
+    - role: bruzit.ansible.apparmor
+
 - name: Provision fail2ban
   hosts: media
   roles:

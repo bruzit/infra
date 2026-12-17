@@ -61,6 +61,13 @@
     - role: bruzit.ansible.mc
     - role: bruzit.ansible.tmux
 
+- name: Provision kernel hardening
+  hosts: workstations
+  roles:
+    - role: bruzit.ansible.coredump
+    - role: bruzit.ansible.sysctl
+    - role: bruzit.ansible.apparmor
+
 - name: Provision fail2ban
   hosts: workstations
   roles:
