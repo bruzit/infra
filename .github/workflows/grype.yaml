@@ -1,0 +1,35 @@
+---
+name: Grype
+
+on:
+  pull_request:
+    paths:
+      - kubernetes/**
+      - .github/workflows/grype.yaml
+  schedule:
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  image:
+    name: Image scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Read image reference
+        id: image
+        run: |
+          ref=$(yq '.images[] | select(.name == "home-assistant") | .newName + ":" + .newTag' kubernetes/home-assistant/kustomization.yaml)
+          echo "ref=$ref" >>"$GITHUB_OUTPUT"
+      - name: Grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: ${{ steps.image.outputs.ref }}
+          severity-cutoff: critical
+          only-fixed: true
+          output-format: table

@@ -272,6 +272,7 @@ terraform -chdir=terraform/cloudflare init -backend=false && terraform -chdir=te
 | [MegaLinter Scheduled](.github/workflows/megalinter-scheduled.yaml) | Weekly, Monday 06:31 UTC; manual     | Lint the whole codebase                                                                                                                                                          |
 | [Semantic Release](.github/workflows/semantic-release.yaml)         | Push to `main`                       | Version, changelog and GitHub release                                                                                                                                            |
 | [Terraform](.github/workflows/terraform.yaml)                       | Pull request, push to `main`, manual | `Plan` read-only in `<tier>-plan` (pull requests: `test` and `prod`); `Apply` after approval of `<tier>` (push: `prod`; manual: tier, `apply` or `destroy`, destroy only `test`) |
+| [Grype](.github/workflows/grype.yaml)                               | Pull request, weekly, manual         | Scan the Home Assistant image with Grype, on pull requests only when `kubernetes/` changes; fails on fixable Critical vulnerabilities, not a required check                      |
 
 The `Terraform` workflow writes the IP-masked plan to the job summary; `Apply` plans again before applying or destroying. Destroy promptly after testing; the server is billed hourly.
 
