@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.84.2](https://github.com/bruzit/infra/compare/v0.84.1...v0.84.2) (2026-12-18)
+
+### Bug Fixes
+
+* **kubernetes:** pull home assistant from docker hub for renovate release age ([94eb380](https://github.com/bruzit/infra/commit/94eb380c2edd87fb626b1d158b942584b15de6e7))
+
 ## [0.84.1](https://github.com/bruzit/infra/compare/v0.84.0...v0.84.1) (2026-12-18)
 
 ### Bug Fixes
