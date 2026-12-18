@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.84.1](https://github.com/bruzit/infra/compare/v0.84.0...v0.84.1) (2026-12-18)
+
+### Bug Fixes
+
+* **kubernetes:** pin home assistant digest in newtag so renovate detects it ([ac82f81](https://github.com/bruzit/infra/commit/ac82f81c8378868ac768274c161c95b564c00f87))
+
 ## [0.84.0](https://github.com/bruzit/infra/compare/v0.83.0...v0.84.0) (2026-12-17)
 
 ### Features
