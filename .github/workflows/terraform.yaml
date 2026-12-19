@@ -52,6 +52,8 @@ jobs:
           || format('["{0}"]', inputs.tier)) }}
     environment: ${{ matrix.tier }}-plan
     runs-on: ubuntu-slim
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
     env:
       TF_WORKSPACE: ${{ matrix.tier }}
       ACTION: ${{ inputs.action || 'apply' }}
@@ -75,6 +77,7 @@ jobs:
       - name: Terraform init
         run: terraform -chdir=terraform/hetzner init -backend-config="bucket=$AWS_BUCKET"
       - name: Terraform plan
+        id: plan
         run: |
           args=(plan -lock=false -no-color -var-file="$TF_WORKSPACE.tfvars")
           if [[ "$ACTION" == destroy ]]; then
@@ -88,11 +91,12 @@ jobs:
             cat "$RUNNER_TEMP/plan.txt"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^No changes\.' "$RUNNER_TEMP/plan.txt" || echo changes=true >> "$GITHUB_OUTPUT"
 
   apply:
     name: Apply
     needs: plan
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && needs.plan.outputs.changes == 'true'
     environment: ${{ github.event_name == 'push' && 'prod' || inputs.tier }}
     runs-on: ubuntu-slim
     concurrency:
