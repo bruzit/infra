@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.85.0](https://github.com/bruzit/infra/compare/v0.84.2...v0.85.0) (2026-12-20)
+
+### Features
+
+* **kubernetes:** pass the zigbee coordinator into home assistant ([986e5f9](https://github.com/bruzit/infra/commit/986e5f92bbd738acc96e9da20dc65f984666352b))
+
 ## [0.84.2](https://github.com/bruzit/infra/compare/v0.84.1...v0.84.2) (2026-12-18)
 
 ### Bug Fixes
