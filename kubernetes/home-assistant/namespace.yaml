@@ -5,7 +5,8 @@ metadata:
   name: home-assistant
   labels:
     # Exceptions to Pod Security restricted: host networking for
-    # mDNS and SSDP discovery and LAN HTTP on 8123; the official image runs as root.
+    # mDNS and SSDP discovery and LAN HTTP on 8123; the official image runs as root;
+    # privileged for the USB Zigbee coordinator.
     pod-security.kubernetes.io/enforce: privileged
     pod-security.kubernetes.io/audit: privileged
     pod-security.kubernetes.io/warn: privileged
