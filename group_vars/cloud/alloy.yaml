@@ -1,0 +1,5 @@
+---
+# One token per tier; CI has no Bitwarden and reads the tier's GitHub environment secret
+alloy_token: >-
+  {{ lookup('ansible.builtin.env', 'GRAFANA_CLOUD_TOKEN')
+  or (lookup('community.general.bitwarden', 'Grafana Cloud Token ' ~ bruzit_tier, field='notes', result_count=1) | first) }}
