@@ -75,6 +75,7 @@ jobs:
     env:
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
       WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
+      GRAFANA_CLOUD_TOKEN: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
     steps:
       - &checkout
         name: Checkout
@@ -116,6 +117,7 @@ jobs:
     env:
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
       WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
+      GRAFANA_CLOUD_TOKEN: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
     steps:
       - *checkout
       - *install

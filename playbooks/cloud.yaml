@@ -41,7 +41,7 @@
     - role: bruzit.ansible.fail2ban
 
 - name: Provision Grafana Alloy
-  hosts: cloud:&prod
+  hosts: cloud
   roles:
     - role: bruzit.ansible.alloy
 
