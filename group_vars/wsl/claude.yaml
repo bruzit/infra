@@ -19,6 +19,7 @@ claude_settings:
   enabledPlugins:
     finance@bruzit: true
     genops@bruzit-internal: true
+    projm@bruzit-internal: true
     superpowers@claude-plugins-official: true
     mattpocock-skills@claude-plugins-official: true
   statusLine:
