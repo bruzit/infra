@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.87.0](https://github.com/bruzit/infra/compare/v0.86.0...v0.87.0) (2026-12-22)
+
+### Features
+
+* **claude:** enable the projm plugin ([535a94e](https://github.com/bruzit/infra/commit/535a94e79b0e3ff30aa12fee36c4e89e3aba9c30))
+
 ## [0.86.0](https://github.com/bruzit/infra/compare/v0.85.0...v0.86.0) (2026-12-22)
 
 ### Features
