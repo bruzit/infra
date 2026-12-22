@@ -4,9 +4,28 @@ claude_default_agents_view: true
 claude_trusted_directories:
   - "{{ ansible_facts['env']['HOME'] }}/Projects"
 claude_statusline_src: "{{ inventory_dir }}/claude/statusline"
+claude_marketplaces:
+  bruzit:
+    source:
+      source: github
+      repo: bruzit/claude-plugins
+      ref: v0
+  bruzit-internal:
+    source:
+      source: github
+      repo: bruzit/claude-plugins-internal
+      ref: v0
+claude_plugins:
+  finance@bruzit: true
+  genops@bruzit-internal: true
+  km@bruzit-internal: true
+  projm@bruzit-internal: true
 # Only for groups without their own claude_settings: Ansible replaces dicts, it does not merge them.
-# A group that overrides claude_settings sets permissions to claude_permissions itself.
+# A group that overrides claude_settings sets permissions to claude_permissions itself, and combines
+# claude_marketplaces and claude_plugins with its own.
 claude_settings:
+  extraKnownMarketplaces: "{{ claude_marketplaces }}"
+  enabledPlugins: "{{ claude_plugins }}"
   permissions: "{{ claude_permissions }}"
 # Agent rules, not a security boundary: limits in README.md, Claude Code Permissions.
 claude_permissions:
