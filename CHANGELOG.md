@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.86.0](https://github.com/bruzit/infra/compare/v0.85.0...v0.86.0) (2026-12-22)
+
+### Features
+
+* **playbook:** provision grafana alloy on test cloud hosts ([418721f](https://github.com/bruzit/infra/commit/418721f38e09b3a7a51bc86c71ba197038f5b5ed))
+
 ## [0.85.0](https://github.com/bruzit/infra/compare/v0.84.2...v0.85.0) (2026-12-20)
 
 ### Features
