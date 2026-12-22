@@ -93,7 +93,9 @@ jobs:
         run: ansible-galaxy collection install -r requirements.yaml
       - name: List hosts
         id: hosts
-        run: echo "count=$(ansible-inventory -i inventory.yaml -i hcloud.yaml --limit "cloud:&$TIER" --list | jq '._meta.hostvars | length')" >>"$GITHUB_OUTPUT"
+        run: |
+          count=$(ansible-inventory -i inventory.yaml -i hcloud.yaml --limit "cloud:&$TIER" --list | jq '._meta.hostvars | length')
+          echo "count=$count" >>"$GITHUB_OUTPUT"
       - name: Set up SSH key
         if: github.event_name == 'pull_request' && steps.hosts.outputs.count != '0'
         env:
