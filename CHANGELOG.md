@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.88.0](https://github.com/bruzit/infra/compare/v0.87.0...v0.88.0) (2026-12-22)
+
+### Features
+
+* **claude:** enable bruzit plugins on workstations and add km ([41d5eda](https://github.com/bruzit/infra/commit/41d5edacb7c265992efed9b690d514ec3895e1d8))
+
 ## [0.87.0](https://github.com/bruzit/infra/compare/v0.86.0...v0.87.0) (2026-12-22)
 
 ### Features
