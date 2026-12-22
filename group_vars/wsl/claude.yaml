@@ -1,27 +1,16 @@
 ---
 claude_voice: true
+claude_wsl_marketplaces:
+  claude-plugins-official:
+    source:
+      source: github
+      repo: anthropics/claude-plugins-official
+claude_wsl_plugins:
+  superpowers@claude-plugins-official: true
+  mattpocock-skills@claude-plugins-official: true
 claude_settings:
-  extraKnownMarketplaces:
-    claude-plugins-official:
-      source:
-        source: github
-        repo: anthropics/claude-plugins-official
-    bruzit:
-      source:
-        source: github
-        repo: bruzit/claude-plugins
-        ref: v0
-    bruzit-internal:
-      source:
-        source: github
-        repo: bruzit/claude-plugins-internal
-        ref: v0
-  enabledPlugins:
-    finance@bruzit: true
-    genops@bruzit-internal: true
-    projm@bruzit-internal: true
-    superpowers@claude-plugins-official: true
-    mattpocock-skills@claude-plugins-official: true
+  extraKnownMarketplaces: "{{ claude_marketplaces | combine(claude_wsl_marketplaces) }}"
+  enabledPlugins: "{{ claude_plugins | combine(claude_wsl_plugins) }}"
   statusLine:
     refreshInterval: 60
   attribution:
