@@ -11,6 +11,32 @@ Infrastructure blueprints for workstations, home network, edge Kubernetes lab, a
 
 Maturity: `v0`, best-effort support.
 
+## Contents
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation and Setup](#installation-and-setup)
+  - [Hosts](#hosts)
+  - [Bootstrap](#bootstrap)
+  - [Controller](#controller)
+- [Usage](#usage)
+  - [Provision Hosts](#provision-hosts)
+  - [Claude Code Status Line](#claude-code-status-line)
+  - [Claude Code Permissions](#claude-code-permissions)
+  - [Cloud](#cloud)
+- [Support](#support)
+- [Testing](#testing)
+- [Integration and Deployment](#integration-and-deployment)
+- [Contributing](#contributing)
+- [License and Copyright](#license-and-copyright)
+- [References](#references)
+- [Stats](#stats)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Features
 
 | Blueprint       | Scope                                              | Status      | Provisioned                                               |
