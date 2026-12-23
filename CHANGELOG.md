@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.89.0](https://github.com/bruzit/infra/compare/v0.88.0...v0.89.0) (2026-12-23)
+
+### Features
+
+* disable unused file system modules and harden /tmp on cloud hosts ([f2d7c5f](https://github.com/bruzit/infra/commit/f2d7c5fb26adfa2980a6938a67dcd64c47a5f08c))
+
 ## [0.88.0](https://github.com/bruzit/infra/compare/v0.87.0...v0.88.0) (2026-12-22)
 
 ### Features
