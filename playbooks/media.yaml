@@ -13,6 +13,11 @@
     - role: bruzit.ansible.users
       users_accounts: "{{ accounts }}"
 
+- name: Provision kernel modules
+  hosts: media
+  roles:
+    - role: bruzit.ansible.kernel_modules
+
 # Physical Ubuntu hosts; appliances run DSM, wsl and cloud boot without a menu
 - name: Provision bootloader and /tmp
   hosts: media
