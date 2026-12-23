@@ -37,6 +37,12 @@
     - role: bruzit.ansible.mc
     - role: bruzit.ansible.tmux
 
+- name: Provision logs and file audit
+  hosts: wsl
+  roles:
+    - role: bruzit.ansible.journald
+    - role: bruzit.ansible.file_audit
+
 - name: Provision Grafana Alloy
   hosts: wsl:&prod
   roles:

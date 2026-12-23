@@ -79,6 +79,12 @@
   roles:
     - role: bruzit.ansible.fail2ban
 
+- name: Provision logs and file audit
+  hosts: workstations
+  roles:
+    - role: bruzit.ansible.journald
+    - role: bruzit.ansible.file_audit
+
 - name: Provision Grafana Alloy
   hosts: workstations:&prod
   tags: alloy
