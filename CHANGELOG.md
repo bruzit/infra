@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.91.0](https://github.com/bruzit/infra/compare/v0.90.0...v0.91.0) (2026-12-23)
+
+### Features
+
+* limit the journal and audit file permissions on every host ([47454b9](https://github.com/bruzit/infra/commit/47454b9e9df5dd61e78a510c1367ddb0c0be82a4))
+
 ## [0.90.0](https://github.com/bruzit/infra/compare/v0.89.0...v0.90.0) (2026-12-23)
 
 ### Features
