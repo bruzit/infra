@@ -24,6 +24,7 @@
   hosts: cloud
   roles:
     - role: bruzit.ansible.apt
+    - role: bruzit.ansible.cron
     - role: bruzit.ansible.htop
     - role: bruzit.ansible.users
       users_accounts: "{{ accounts }}"

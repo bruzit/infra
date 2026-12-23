@@ -1,0 +1,2 @@
+---
+cron_allow: "{{ accounts | selectattr('admin', 'defined') | selectattr('admin') | map(attribute='name') }}"
