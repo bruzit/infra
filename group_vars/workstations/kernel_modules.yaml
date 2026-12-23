@@ -1,0 +1,3 @@
+---
+# UDF discs and Windows ISO images
+kernel_modules_allowed: [udf]

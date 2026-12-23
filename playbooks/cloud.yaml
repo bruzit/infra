@@ -35,6 +35,12 @@
     - role: bruzit.ansible.sysctl
     - role: bruzit.ansible.apparmor
 
+- name: Provision kernel modules and /tmp
+  hosts: cloud
+  roles:
+    - role: bruzit.ansible.kernel_modules
+    - role: bruzit.ansible.tmp
+
 - name: Provision fail2ban
   hosts: cloud
   roles:
