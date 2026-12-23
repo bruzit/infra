@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.92.0](https://github.com/bruzit/infra/compare/v0.91.0...v0.92.0) (2026-12-23)
+
+### Features
+
+* harden pam and login defaults on every host ([246d945](https://github.com/bruzit/infra/commit/246d9452dc4002b311606390b1ef36603e7917b5))
+
 ## [0.91.0](https://github.com/bruzit/infra/compare/v0.90.0...v0.91.0) (2026-12-23)
 
 ### Features
