@@ -1,0 +1,7 @@
+---
+# One host at a time: a host that fails, also because sudo stopped working, ends the run before the next one changes
+- name: Provision PAM and login defaults
+  hosts: workstations:media:wsl:cloud
+  serial: 1
+  roles:
+    - role: bruzit.ansible.pam
