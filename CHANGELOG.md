@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.90.0](https://github.com/bruzit/infra/compare/v0.89.0...v0.90.0) (2026-12-23)
+
+### Features
+
+* restrict cron to root and admins ([0d9c091](https://github.com/bruzit/infra/commit/0d9c0913b611d6a7ca106610099219bed28e6df9))
+
 ## [0.89.0](https://github.com/bruzit/infra/compare/v0.88.0...v0.89.0) (2026-12-23)
 
 ### Features
