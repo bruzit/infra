@@ -1,0 +1,3 @@
+---
+# Typed login passwords have 8 random characters; CIS wants 14
+pam_pwquality_minlen: 8

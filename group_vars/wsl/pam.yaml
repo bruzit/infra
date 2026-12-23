@@ -1,0 +1,6 @@
+---
+# Desktops are softer than the CIS defaults of the role: short lockout, Ubuntu's umask, no idle logout
+pam_faillock_unlock_time: 60
+pam_faillock_fail_interval: 60
+pam_umask: ""
+pam_tmout: 0
