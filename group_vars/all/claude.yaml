@@ -3,6 +3,7 @@
 claude_default_agents_view: true
 claude_trusted_directories:
   - "{{ ansible_facts['env']['HOME'] }}/Projects"
+  - "{{ ansible_facts['env']['HOME'] }}/Documents/mb/🕸 BruzIT/📋 Plans"
 claude_statusline_src: "{{ inventory_dir }}/claude/statusline"
 claude_marketplaces:
   bruzit:
