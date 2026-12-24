@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.94.0](https://github.com/bruzit/infra/compare/v0.93.0...v0.94.0) (2026-12-24)
+
+### Features
+
+* **claude:** trust the plans folder ([e540f8a](https://github.com/bruzit/infra/commit/e540f8a15e19aa1d95cec9fe243ac4131cfb29af))
+
 ## [0.93.0](https://github.com/bruzit/infra/compare/v0.92.0...v0.93.0) (2026-12-24)
 
 ### Features
