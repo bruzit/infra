@@ -1,0 +1,4 @@
+---
+wifi_interface: wlp1s0
+wifi_ssid: "{{ lookup('ansible.builtin.env', 'WIFI_SSID', default=undef('WIFI_SSID not set, see .env.tmpl')) }}"
+wifi_password: "{{ lookup('ansible.builtin.env', 'WIFI_PASSWORD', default=undef('WIFI_PASSWORD not set, see .env.tmpl')) }}"
