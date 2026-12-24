@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.93.0](https://github.com/bruzit/infra/compare/v0.92.0...v0.93.0) (2026-12-24)
+
+### Features
+
+* **media:** join wi-fi on media hosts ([18e4cc5](https://github.com/bruzit/infra/commit/18e4cc55e18b10ef11e5fbdb0f0d99f78ea5a05f))
+
 ## [0.92.0](https://github.com/bruzit/infra/compare/v0.91.0...v0.92.0) (2026-12-23)
 
 ### Features
