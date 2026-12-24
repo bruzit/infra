@@ -27,6 +27,11 @@
       grub_timeout: 10
     - role: bruzit.ansible.tmp
 
+- name: Provision Wi-Fi
+  hosts: media
+  roles:
+    - role: bruzit.ansible.wifi
+
 - name: Provision NAS mounts
   hosts: media
   roles:
