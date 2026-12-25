@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.95.0](https://github.com/bruzit/infra/compare/v0.94.0...v0.95.0) (2026-12-25)
+
+### Features
+
+* **cloud0:** keep the wireguard private key across recreation ([084d91a](https://github.com/bruzit/infra/commit/084d91ac1f2dde6c243069e129c31b74a5bf983a))
+
 ## [0.94.0](https://github.com/bruzit/infra/compare/v0.93.0...v0.94.0) (2026-12-24)
 
 ### Features
