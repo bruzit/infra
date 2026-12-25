@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.96.0](https://github.com/bruzit/infra/compare/v0.95.0...v0.96.0) (2026-12-25)
+
+### Features
+
+* **claude:** ask before a google connector changes anything ([4b4408b](https://github.com/bruzit/infra/commit/4b4408b4ad3f66ce619dceabb97d287453291971))
+* **claude:** install superpowers and matt pocock skills on every host ([0821972](https://github.com/bruzit/infra/commit/0821972ab8480f100be271e96f3105cf46a371af))
+* **claude:** update the bruzit plugins automatically ([5570d2b](https://github.com/bruzit/infra/commit/5570d2b6a27801ecdb0b12a1c4af7d1f3a378359))
+
 ## [0.95.0](https://github.com/bruzit/infra/compare/v0.94.0...v0.95.0) (2026-12-25)
 
 ### Features
