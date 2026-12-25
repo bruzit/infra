@@ -1,0 +1,7 @@
+---
+rsnapshot_root: "/mnt/nas/{{ inventory_hostname }}.bup"
+rsnapshot_backups:
+  - src: /var/lib/rancher/k3s/server/db/snapshots/
+    dest: k3s-etcd/
+  - src: /var/lib/rancher/k3s/storage/
+    dest: k3s-storage/
