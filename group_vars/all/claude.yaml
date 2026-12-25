@@ -17,14 +17,20 @@ claude_marketplaces:
       source: github
       repo: bruzit/claude-plugins-internal
       ref: v0
+  claude-plugins-official:
+    source:
+      source: github
+      repo: anthropics/claude-plugins-official
+    autoUpdate: true
 claude_plugins:
   finance@bruzit: true
   genops@bruzit-internal: true
   km@bruzit-internal: true
   projm@bruzit-internal: true
+  superpowers@claude-plugins-official: true
+  mattpocock-skills@claude-plugins-official: true
 # Only for groups without their own claude_settings: Ansible replaces dicts, it does not merge them.
-# A group that overrides claude_settings sets permissions to claude_permissions itself, and combines
-# claude_marketplaces and claude_plugins with its own.
+# A group that overrides claude_settings sets these three keys itself.
 claude_settings:
   extraKnownMarketplaces: "{{ claude_marketplaces }}"
   enabledPlugins: "{{ claude_plugins }}"

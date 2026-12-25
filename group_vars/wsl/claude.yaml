@@ -1,16 +1,8 @@
 ---
 claude_voice: true
-claude_wsl_marketplaces:
-  claude-plugins-official:
-    source:
-      source: github
-      repo: anthropics/claude-plugins-official
-claude_wsl_plugins:
-  superpowers@claude-plugins-official: true
-  mattpocock-skills@claude-plugins-official: true
 claude_settings:
-  extraKnownMarketplaces: "{{ claude_marketplaces | combine(claude_wsl_marketplaces) }}"
-  enabledPlugins: "{{ claude_plugins | combine(claude_wsl_plugins) }}"
+  extraKnownMarketplaces: "{{ claude_marketplaces }}"
+  enabledPlugins: "{{ claude_plugins }}"
   statusLine:
     refreshInterval: 60
   attribution:
