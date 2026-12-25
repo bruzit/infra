@@ -216,9 +216,9 @@ On a narrow terminal, it drops token counts first, then the 7-day reset time, ca
 
 - Denied, secrets: `bw`, `env`, `printenv` (also through `direnv exec`), `terraform state`, `show` and `output`, reads of `.env` files, PEMs, Terraform state and `Secrets` directories.
 - Denied, changes to infrastructure: `terraform apply` and `destroy`. Run them in your own terminal.
-- Ask first: `ansible-playbook`, `gh pr merge`, `gh workflow run`, `gh api` writes, push to `main`.
+- Ask first: `ansible-playbook`, `gh pr merge`, `gh workflow run`, `gh api` writes, push to `main`, changes through the Google connectors.
 
-The rules match command text. They stop the usual form of a command and are [not a security boundary](https://code.claude.com/docs/en/permissions#bash-rule-limits):
+The `Bash` rules match command text. They stop the usual form of a command and are [not a security boundary](https://code.claude.com/docs/en/permissions#bash-rule-limits):
 
 - Not matched: the same program started another way (`bash -c`, `gh -R <repo> pr merge`), `gh api` fields before the path or attached to the flag (`-fkey=value`), a bare `git push` on `main`, a script that reads a denied file.
 - Matched by accident: a rule also sees the whole compound command, so a command that starts with `terraform` and has the word `state`, `show`, `output`, `apply` or `destroy` later, such as `terraform plan | grep output` or `terraform fmt && git commit -m "show the plan"`, is denied. Run the commands separately. `gh api --method GET` asks; put the parameters in the URL (`?key=value`).
