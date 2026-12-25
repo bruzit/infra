@@ -24,6 +24,7 @@ claude_marketplaces:
     autoUpdate: true
 claude_plugins:
   finance@bruzit: true
+  session@bruzit: true
   genops@bruzit-internal: true
   km@bruzit-internal: true
   projm@bruzit-internal: true
