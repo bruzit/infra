@@ -253,7 +253,7 @@ The hcloud inventory plugin discovers the servers ([hetzner.hcloud: hcloud inven
 TF_ENV=test direnv exec . ansible-playbook -i inventory.yaml -i hcloud.yaml -l 'cloud:&test' site.yaml
 ```
 
-WireGuard: the hub is the server with `wireguard_hub = true` in the tfvars (label `wireguard=hub`, group `wireguard_hub`); peers are the `wireguard` group, each with `wireguard_address` and `wireguard_public_key` in `host_vars`. The preshared key per spoke is `WIREGUARD_PSK_<HUB>_<SPOKE>` in `.env`, and in the GitHub environment secrets for CI. A new peer, or a rebuilt hub, generates its key on the first run, which then fails on the missing public key; commit the printed key and run again. `wsl-beta` doesn't start the tunnel at boot: `sudo systemctl start wg-quick@wg0` outside the employer network.
+WireGuard: the hub is the server with `wireguard_hub = true` in the tfvars (label `wireguard=hub`, group `wireguard_hub`); peers are the `wireguard` group, each with `wireguard_address` and `wireguard_public_key` in `host_vars`. The preshared key per spoke is `WIREGUARD_PSK_<HUB>_<SPOKE>` in `.env`, and in the GitHub environment secrets for CI. The hub's private key is `WIREGUARD_PRIVATE_KEY_<HUB>`, from the Bitwarden secure note `<hub> WireGuard`, in the same places, so a rebuilt hub keeps its public key. A new spoke generates its key on the first run, which then fails on the missing public key; commit the printed key and run again. `wsl-beta` doesn't start the tunnel at boot: `sudo systemctl start wg-quick@wg0` outside the employer network.
 
 Then run the workflow with `destroy`. Unknown host keys are accepted on first contact; if a recycled address comes with a changed key, run `ssh-keygen -R <address>`.
 

@@ -74,6 +74,7 @@ jobs:
       hosts: ${{ steps.hosts.outputs.count }}
     env:
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+      WIREGUARD_PRIVATE_KEY_CLOUD0: ${{ secrets.WIREGUARD_PRIVATE_KEY_CLOUD0 }}
       WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
       GRAFANA_CLOUD_TOKEN: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
     steps:
@@ -118,6 +119,7 @@ jobs:
       cancel-in-progress: false
     env:
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+      WIREGUARD_PRIVATE_KEY_CLOUD0: ${{ secrets.WIREGUARD_PRIVATE_KEY_CLOUD0 }}
       WIREGUARD_PSK_CLOUD0_WSL_BETA: ${{ secrets.WIREGUARD_PSK_CLOUD0_WSL_BETA }}
       GRAFANA_CLOUD_TOKEN: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
     steps:
