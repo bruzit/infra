@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.97.0](https://github.com/bruzit/infra/compare/v0.96.0...v0.97.0) (2026-12-25)
+
+### Features
+
+* **k3s:** back up etcd snapshots and volumes to nas0 ([88828e4](https://github.com/bruzit/infra/commit/88828e4f8448a78c20b0777dad76e99baabe2b87))
+
 ## [0.96.0](https://github.com/bruzit/infra/compare/v0.95.0...v0.96.0) (2026-12-25)
 
 ### Features
