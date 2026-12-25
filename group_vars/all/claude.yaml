@@ -82,3 +82,15 @@ claude_permissions:
     - Bash(git *push *origin +main*)
     - Bash(git *push *:main*)
     - Bash(git *push *refs/heads/main*)
+    # Google connectors: every tool that changes something
+    - mcp__claude_ai_Google_Calendar__create_event
+    - mcp__claude_ai_Google_Calendar__delete_event
+    - mcp__claude_ai_Google_Calendar__respond_to_event
+    - mcp__claude_ai_Google_Calendar__update_event
+    - mcp__claude_ai_Google_Docs__update_doc
+    - mcp__claude_ai_Google_Drive__copy_file
+    - mcp__claude_ai_Google_Drive__create_file
+    - mcp__claude_ai_Google_Drive__request_access
+    - mcp__claude_ai_Google_Drive__share_file
+    - mcp__claude_ai_Google_Drive__trash_file
+    - mcp__claude_ai_Google_Drive__update_file
