@@ -1,7 +1,10 @@
 ---
 nftables_mode: enforce
 wireguard_address: 10.0.0.2/32
-wireguard_public_key: k4NtXn0m/RulM3fkCGMUFzmPSpyq4DNnWjmMU7etOSw=
+wireguard_public_key: yAisVzPpbAw5uXbJIVxSRjDeaFfVK06Hpnm82e8g0Vw=
+wireguard_private_key: >-
+  {{ lookup('ansible.builtin.env', 'WIREGUARD_PRIVATE_KEY_CLOUD0',
+  default=undef('WIREGUARD_PRIVATE_KEY_CLOUD0 not set, see .env.tmpl')) }}
 wireguard_egress_interface: "{{ ansible_facts.default_ipv4.interface }}"
 wireguard_routes: []
 wireguard_peers: "{{ groups['wireguard'] | difference(groups['wireguard_hub']) | map('extract', hostvars, 'wireguard_as_peer') | list }}"
