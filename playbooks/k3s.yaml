@@ -8,3 +8,24 @@
   hosts: k3s
   roles:
     - role: bruzit.ansible.argocd
+
+# Own play: its handlers activate the mount before rsnapshot needs it
+- name: Provision k3s backup mount
+  hosts: k3s:&prod
+  roles:
+    - role: bruzit.ansible.nfs_client
+
+- name: Provision k3s backups
+  hosts: k3s:&prod
+  pre_tasks:
+    # On a new cluster k3s creates it only with the first volume, and rsnapshot refuses a missing source
+    - name: Create the volume directory
+      become: true
+      ansible.builtin.file:
+        path: /var/lib/rancher/k3s/storage
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+  roles:
+    - role: bruzit.ansible.rsnapshot

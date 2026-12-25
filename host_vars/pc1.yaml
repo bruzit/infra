@@ -3,3 +3,10 @@ kodi_monitor: HDMI-A-1
 kodi_audio_device: ALSA:hdmi:CARD=PCH,DEV=0|HDA Intel PCH
 k3s_node_ip: 192.168.1.152
 k3s_node_interface: enp0s31f6
+# Replaces the media list
+nfs_client_mounts:
+  - src: 192.168.1.5:/volume1/mm
+    path: /mnt/nas/mm
+    ro: true
+  - src: 192.168.1.5:/volume1/pc1.bup
+    path: /mnt/nas/pc1.bup
