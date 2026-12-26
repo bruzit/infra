@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.98.0](https://github.com/bruzit/infra/compare/v0.97.0...v0.98.0) (2026-12-26)
+
+### Features
+
+* **claude:** enable session plugin ([2c1d4ae](https://github.com/bruzit/infra/commit/2c1d4ae60530712b70d7e2e48298cd5305d99a0a))
+
 ## [0.97.0](https://github.com/bruzit/infra/compare/v0.96.0...v0.97.0) (2026-12-25)
 
 ### Features
