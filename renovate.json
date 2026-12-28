@@ -8,6 +8,14 @@
       "/^kubernetes/apps/.+\\.yaml$/"
     ]
   },
+  "packageRules": [
+    {
+      "description": "Floating major tag, nothing to update",
+      "matchManagers": ["ansible-galaxy"],
+      "matchDepNames": ["github.com/bruzit/ansible-collection"],
+      "enabled": false
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
