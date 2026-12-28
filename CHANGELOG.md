@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.98.1](https://github.com/bruzit/infra/compare/v0.98.0...v0.98.1) (2026-12-28)
+
+### Bug Fixes
+
+* ignore ansible collection in renovate ([8e8aa42](https://github.com/bruzit/infra/commit/8e8aa428fc5c430e2785f452a4cbbcc51c837bd4))
+
 ## [0.98.0](https://github.com/bruzit/infra/compare/v0.97.0...v0.98.0) (2026-12-26)
 
 ### Features
