@@ -64,7 +64,7 @@ stage2() {
     sudo apt-get install -y git ansible-core
     [ -d "$repo/.git" ] || git clone https://github.com/bruzit/infra.git "$repo"
     cd "$repo"
-    ansible-galaxy collection install -r requirements.yaml
+    ansible-galaxy collection install --no-deps -r requirements.yaml
     ansible-inventory --host "$host" >/dev/null 2>&1 || die "$host is not in inventory.yaml"
     ansible-playbook -K -c local -l "$host" site.yaml --skip-tags alloy
     mark 2

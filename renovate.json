@@ -10,6 +10,12 @@
   },
   "packageRules": [
     {
+      "description": "Renovate looks up the full URL as owner/repository",
+      "matchManagers": ["ansible-galaxy"],
+      "matchDatasources": ["github-tags"],
+      "overridePackageName": "{{{replace '^github\\.com/' '' depName}}}"
+    },
+    {
       "description": "Floating major tag, nothing to update",
       "matchManagers": ["ansible-galaxy"],
       "matchDepNames": ["github.com/bruzit/ansible-collection"],

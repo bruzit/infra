@@ -88,7 +88,7 @@ Otherwise, by hand: on a fresh system, install git and Ansible, then clone over 
 sudo apt install -y git ansible-core
 git clone https://github.com/bruzit/infra.git ~/Projects/infra
 cd ~/Projects/infra
-ansible-galaxy collection install -r requirements.yaml
+ansible-galaxy collection install --no-deps -r requirements.yaml
 ```
 
 Add the host to [`inventory.yaml`](inventory.yaml) under `workstations`, `media` or `wsl`, then run the playbook locally; it authorizes the keys from `github.com/bruzina.keys` and installs the SSH server:
