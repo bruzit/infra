@@ -91,7 +91,7 @@ jobs:
           echo "$RUNNER_TEMP/ansible/bin" >>"$GITHUB_PATH"
       - &collections
         name: Install collections
-        run: ansible-galaxy collection install -r requirements.yaml
+        run: ansible-galaxy collection install --no-deps -r requirements.yaml
       - name: List hosts
         id: hosts
         run: |
