@@ -14,6 +14,21 @@
     - role: bruzit.ansible.coredump
     - role: bruzit.ansible.sysctl
 
+- name: Provision vault link
+  hosts: wsl
+  tasks:
+    - name: Create the documents directory
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/Documents"
+        state: directory
+        mode: "0755"
+
+    - name: Link the vault on the Windows side
+      ansible.builtin.file:
+        src: "{{ lookup('ansible.builtin.env', 'WSL_VAULT', default=undef('WSL_VAULT not set, see .env.tmpl')) }}"
+        dest: "{{ ansible_facts['env']['HOME'] }}/Documents/mb"
+        state: link
+
 - name: Provision developer tooling
   hosts: wsl
   roles:
