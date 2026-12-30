@@ -118,6 +118,12 @@ gh ssh-key add ~/.ssh/id_ed25519_signing.pub --type signing -t <host>
 gh auth refresh -h github.com -r admin:public_key,admin:ssh_signing_key
 ```
 
+Clone the private repository with the shared Claude instructions; the next playbook run copies them to `~/.claude/CLAUDE.md` and replaces an existing file. Later, pull it before a run on the controller you run from, the playbook doesn't:
+
+```bash
+gh repo clone bruzit/claude-plugins-internal ~/Projects/claude-plugins-internal
+```
+
 Copy the `.env*` files and GitHub App PEMs from an existing controller into the matching checkouts under `~/Projects`, then run `direnv allow` in each. From an existing controller, re-run the playbook on the other SSH hosts so they authorize the new key, then verify:
 
 ```bash

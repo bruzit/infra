@@ -5,6 +5,8 @@ claude_trusted_directories:
   - "{{ ansible_facts['env']['HOME'] }}/Projects"
   - "{{ ansible_facts['env']['HOME'] }}/Documents/mb/🕸 BruzIT/📋 Plans"
 claude_statusline_src: "{{ inventory_dir }}/claude/statusline"
+# Private repository, cloned by hand after gh auth login; without it the copy is skipped
+claude_memory_src: "{{ [inventory_dir ~ '/../claude-plugins-internal/claude/CLAUDE.md'] | select('file') | first | default(none) }}"
 claude_marketplaces:
   bruzit:
     source:
