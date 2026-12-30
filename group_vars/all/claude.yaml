@@ -12,7 +12,7 @@ claude_marketplaces:
   bruzit:
     source:
       source: github
-      repo: bruzit/claude-plugins
+      repo: bruzit/claude-tools
       ref: v0
     autoUpdate: true
   bruzit-internal:
