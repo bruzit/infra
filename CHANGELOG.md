@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.99.0](https://github.com/bruzit/infra/compare/v0.98.2...v0.99.0) (2026-12-30)
+
+### Features
+
+* **wsl:** link the vault on the windows side ([220af73](https://github.com/bruzit/infra/commit/220af73db2bf2c9a789f3614552ca76ee3922deb))
+
 ## [0.98.2](https://github.com/bruzit/infra/compare/v0.98.1...v0.98.2) (2026-12-30)
 
 ### Bug Fixes
