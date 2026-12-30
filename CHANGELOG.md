@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.100.0](https://github.com/bruzit/infra/compare/v0.99.0...v0.100.0) (2026-12-30)
+
+### Features
+
+* **claude:** deliver shared user instructions ([22402da](https://github.com/bruzit/infra/commit/22402dab1364ec81b42c2a7436f9e00c829d9b0c))
+
 ## [0.99.0](https://github.com/bruzit/infra/compare/v0.98.2...v0.99.0) (2026-12-30)
 
 ### Features
