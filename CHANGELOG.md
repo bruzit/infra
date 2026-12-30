@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.102.0](https://github.com/bruzit/infra/compare/v0.101.0...v0.102.0) (2026-12-30)
+
+### Features
+
+* run role tests on pc4 ([da9b084](https://github.com/bruzit/infra/commit/da9b084297fcce9a3e57f420405882b90fa411ce))
+
 ## [0.101.0](https://github.com/bruzit/infra/compare/v0.100.1...v0.101.0) (2026-12-30)
 
 ### Features
