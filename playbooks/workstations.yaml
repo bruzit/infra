@@ -67,6 +67,11 @@
     - role: bruzit.ansible.mc
     - role: bruzit.ansible.tmux
 
+- name: Provision Ansible role tests
+  hosts: pc4
+  roles:
+    - role: bruzit.ansible.molecule
+
 - name: Provision kernel hardening
   hosts: workstations
   roles:
