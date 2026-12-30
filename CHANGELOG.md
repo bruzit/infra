@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.100.1](https://github.com/bruzit/infra/compare/v0.100.0...v0.100.1) (2026-12-30)
+
+### Bug Fixes
+
+* **claude:** trust the .github checkout ([da645a3](https://github.com/bruzit/infra/commit/da645a38686490369d3c56d295b926e85c6cd75c))
+
 ## [0.100.0](https://github.com/bruzit/infra/compare/v0.99.0...v0.100.0) (2026-12-30)
 
 ### Features
