@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.101.0](https://github.com/bruzit/infra/compare/v0.100.1...v0.101.0) (2026-12-30)
+
+### Features
+
+* **claude:** install the bruzit marketplace from claude-tools ([bfacb54](https://github.com/bruzit/infra/commit/bfacb54d63ed4a11a0002271f4a7acbc162bf4b2))
+
 ## [0.100.1](https://github.com/bruzit/infra/compare/v0.100.0...v0.100.1) (2026-12-30)
 
 ### Bug Fixes
