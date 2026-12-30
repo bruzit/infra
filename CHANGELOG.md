@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.98.2](https://github.com/bruzit/infra/compare/v0.98.1...v0.98.2) (2026-12-30)
+
+### Bug Fixes
+
+* install collections from git ([f96857f](https://github.com/bruzit/infra/commit/f96857f3fb10938466ae2d0a71aa7eb73451caf2))
+
 ## [0.98.1](https://github.com/bruzit/infra/compare/v0.98.0...v0.98.1) (2026-12-28)
 
 ### Bug Fixes
