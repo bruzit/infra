@@ -1,0 +1,2 @@
+---
+widelands_user: "{{ accounts | selectattr('admin') | map(attribute='name') | first }}"
