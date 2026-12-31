@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.103.1](https://github.com/bruzit/infra/compare/v0.103.0...v0.103.1) (2026-12-31)
+
+### Bug Fixes
+
+* **hetzner:** authorize vedos.email in bruzina.cz spf and dkim ([d56d124](https://github.com/bruzit/infra/commit/d56d12459f6ece2db8c092b9c1554591c75a9177))
+
 ## [0.103.0](https://github.com/bruzit/infra/compare/v0.102.0...v0.103.0) (2026-12-31)
 
 ### Features
