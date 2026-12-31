@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.104.0](https://github.com/bruzit/infra/compare/v0.103.1...v0.104.0) (2026-12-31)
+
+### Features
+
+* install countersign on workstations ([175b939](https://github.com/bruzit/infra/commit/175b9392bdfc67f24e2dd5d2b5fffa2f1c509b8f))
+
 ## [0.103.1](https://github.com/bruzit/infra/compare/v0.103.0...v0.103.1) (2026-12-31)
 
 ### Bug Fixes
