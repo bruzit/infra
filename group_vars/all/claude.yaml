@@ -26,6 +26,7 @@ claude_marketplaces:
       repo: anthropics/claude-plugins-official
     autoUpdate: true
 claude_plugins:
+  countersign@bruzit: "{{ 'workstations' in group_names }}"
   finance@bruzit: true
   session@bruzit: true
   genops@bruzit-internal: true

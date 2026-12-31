@@ -1,0 +1,11 @@
+---
+countersign_users:
+  - name: mb
+    config:
+      env-write:
+        paths:
+          - /home/mb/Projects/.github/.env*
+          - /home/mb/Projects/infra/.env.cloudflare.apply
+      file-write:
+        paths:
+          - /home/mb/Projects/.github/*.private-key.pem

@@ -64,6 +64,7 @@
     - role: bruzit.ansible.jq
     - role: bruzit.ansible.pwgen
     - role: bruzit.ansible.yq
+    - role: bruzit.ansible.countersign
     - role: bruzit.ansible.mc
     - role: bruzit.ansible.tmux
 
