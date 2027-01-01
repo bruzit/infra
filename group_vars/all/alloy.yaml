@@ -6,3 +6,4 @@ alloy_logs_username: "1901176"
 alloy_token: >-
   {{ lookup('ansible.builtin.env', 'GRAFANA_CLOUD_TOKEN')
   or (lookup('community.general.bitwarden', 'Grafana Cloud Token ' ~ inventory_hostname, field='notes', result_count=1) | first) }}
+alloy_tier: "{{ bruzit_tier }}"
