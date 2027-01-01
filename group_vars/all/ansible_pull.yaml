@@ -1,0 +1,8 @@
+---
+ansible_pull_url: https://github.com/bruzit/infra
+# A run without Bitwarden reads the secrets of its host from here; a run from a controller renews them
+ansible_pull_environment: >-
+  {{ {'GRAFANA_CLOUD_TOKEN': alloy_token}
+  | combine({'KODI_WEBSERVER_PASSWORD': kodi_webserver_password, 'WIFI_PASSWORD': wifi_password, 'WIFI_SSID': wifi_ssid}
+  if 'media' in group_names else {})
+  | combine({'SERVER_TOKEN_K3S': k3s_token} if 'k3s' in group_names else {}) }}

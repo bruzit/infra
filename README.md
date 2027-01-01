@@ -150,6 +150,7 @@ Define accounts once in [`group_vars/all/accounts.yaml`](group_vars/all/accounts
 | `pc0`, `pc2`                     | steam (Flatpak): Cities: Skylines                                                                                                                                                                                                            |
 | `pc4`                            | molecule: Ansible role tests                                                                                                                                                                                                                 |
 | All but `appliances`             | cron: tables for root only, crontabs only for root and admins                                                                                                                                                                                |
+| `pc1`, `pc4`                     | ansible_pull: the host applies `site.yaml` from `main` to itself, weekly and on demand                                                                                                                                                       |
 | `media`, `cloud`                 | unattended_upgrades with automatic reboot                                                                                                                                                                                                    |
 | `media`                          | kodi_youtube, kodi_netflix: Kodi with YouTube, Netflix and InputStream Adaptive add-ons, web remote control, Avahi discovery                                                                                                                 |
 | `k3s`                            | k3s, argocd; on `prod` also nfs_client, rsnapshot: etcd snapshots and volumes to the host's own `nas0` share, daily                                                                                                                          |
@@ -162,6 +163,16 @@ Always limit the run with `-l`. `-K` prompts for the sudo password; without a TT
 ansible-playbook -K -l <host> site.yaml
 ANSIBLE_BECOME_PASSWORD_FILE=~/.ansible_become ansible-playbook -l <host> site.yaml
 ```
+
+`pc1` and `pc4` also apply `main` themselves, on Sundays at 02:00 or after the next boot, so what is merged reaches them without a controller. To apply it at once, and to read the log:
+
+```bash
+ssh -t <host> sudo systemctl start ansible-pull
+journalctl -u ansible-pull -e
+sudo systemctl disable --now ansible-pull.timer # until the next run, also an on-demand one
+```
+
+To add a host, extend `hosts` in [`playbooks/ansible_pull.yaml`](playbooks/ansible_pull.yaml) and the secrets in [`group_vars/all/ansible_pull.yaml`](group_vars/all/ansible_pull.yaml), then run the playbook from a controller once. That run copies the host's secrets to its `/etc/ansible-pull.env`; repeat it after changing one. Pull runs skip the shared Claude instructions, which are in a private repository.
 
 The playbook never undoes a role dropped from a host: uninstall its software by hand, then remove its nftables rules on the host. `/etc/nftables.d` must list only roles still applied; never remove `ssh_server.nft`, in `enforce` mode that locks SSH out.
 

@@ -23,6 +23,9 @@
 - name: Provision cloud hosts
   ansible.builtin.import_playbook: playbooks/cloud.yaml
 
+- name: Provision pull runs
+  ansible.builtin.import_playbook: playbooks/ansible_pull.yaml
+
 # Last, so a failed host stops nothing else
 - name: Provision PAM and login defaults
   ansible.builtin.import_playbook: playbooks/pam.yaml
