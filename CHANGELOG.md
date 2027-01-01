@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.105.0](https://github.com/bruzit/infra/compare/v0.104.1...v0.105.0) (2027-01-01)
+
+### Features
+
+* let pc1 and pc4 apply main themselves ([b83ff59](https://github.com/bruzit/infra/commit/b83ff598c48957c6a93c4878736f539e7773c385))
+
 ## [0.104.1](https://github.com/bruzit/infra/compare/v0.104.0...v0.104.1) (2027-01-01)
 
 ### Bug Fixes
