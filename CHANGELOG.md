@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.104.1](https://github.com/bruzit/infra/compare/v0.104.0...v0.104.1) (2027-01-01)
+
+### Bug Fixes
+
+* **hetzner:** remove bruzina.cz apex records of a foreign address ([fdecceb](https://github.com/bruzit/infra/commit/fdecceb2d112505774fd254cdae35f13e551de5d))
+
 ## [0.104.0](https://github.com/bruzit/infra/compare/v0.103.1...v0.104.0) (2026-12-31)
 
 ### Features
