@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.106.0](https://github.com/bruzit/infra/compare/v0.105.0...v0.106.0) (2027-01-01)
+
+### Features
+
+* **alloy:** label metrics and logs with the tier ([db6b422](https://github.com/bruzit/infra/commit/db6b422d25464dce06a1b1452d6c7059c2336c9f))
+
 ## [0.105.0](https://github.com/bruzit/infra/compare/v0.104.1...v0.105.0) (2027-01-01)
 
 ### Features
