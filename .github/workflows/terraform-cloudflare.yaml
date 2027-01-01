@@ -34,6 +34,8 @@ jobs:
     name: Plan
     environment: cloudflare-prod-plan
     runs-on: ubuntu-slim
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
     env:
       EVENT: ${{ github.event_name }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -57,11 +59,15 @@ jobs:
       - name: Terraform init
         run: terraform -chdir=terraform/cloudflare init -backend-config="bucket=$AWS_BUCKET"
       - name: Terraform plan
+        id: plan
         run: |
           rc=0
           terraform -chdir=terraform/cloudflare plan -lock=false -no-color -detailed-exitcode -out="$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/plan.txt" || rc=$?
           if (( rc == 1 )); then
             exit 1
+          fi
+          if (( rc == 2 )); then
+            echo changes=true >> "$GITHUB_OUTPUT"
           fi
           {
             echo "## Terraform plan"
@@ -78,7 +84,7 @@ jobs:
   apply:
     name: Apply
     needs: plan
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.plan.outputs.changes == 'true'
     environment: cloudflare-prod
     runs-on: ubuntu-slim
     concurrency:
