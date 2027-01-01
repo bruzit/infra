@@ -50,7 +50,6 @@
     - role: bruzit.ansible.ansible_core
     - role: bruzit.ansible.git
       git_users: "{{ accounts }}"
-    - role: bruzit.ansible.claude
     - role: bruzit.ansible.direnv
     - role: bruzit.ansible.starship
     - role: bruzit.ansible.gh
@@ -67,11 +66,6 @@
     - role: bruzit.ansible.countersign
     - role: bruzit.ansible.mc
     - role: bruzit.ansible.tmux
-
-- name: Provision Ansible role tests
-  hosts: pc4
-  roles:
-    - role: bruzit.ansible.molecule
 
 - name: Provision kernel hardening
   hosts: workstations
@@ -125,3 +119,18 @@
   hosts: workstations
   roles:
     - role: bruzit.ansible.unattended_upgrades
+
+# As the user, also when a pull run connects as root; last, as a new private marketplace needs the login of the user
+- name: Provision Claude Code
+  hosts: workstations
+  become: true
+  become_user: "{{ accounts[0].name }}"
+  roles:
+    - role: bruzit.ansible.claude
+
+- name: Provision Ansible role tests
+  hosts: pc4
+  become: true
+  become_user: "{{ accounts[0].name }}"
+  roles:
+    - role: bruzit.ansible.molecule

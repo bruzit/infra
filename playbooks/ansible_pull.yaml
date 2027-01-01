@@ -1,0 +1,7 @@
+---
+# Reads Bitwarden like Alloy, so it shares its tag
+- name: Provision pull runs
+  hosts: pc1:pc4
+  tags: alloy
+  roles:
+    - role: bruzit.ansible.ansible_pull
