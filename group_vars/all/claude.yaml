@@ -20,6 +20,7 @@ claude_marketplaces:
       source: github
       repo: bruzit/claude-plugins-internal
       ref: v0
+    autoUpdate: true
   claude-plugins-official:
     source:
       source: github
