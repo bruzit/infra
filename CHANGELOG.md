@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.107.0](https://github.com/bruzit/infra/compare/v0.106.0...v0.107.0) (2027-01-02)
+
+### Features
+
+* **claude:** update the bruzit-internal plugins automatically ([02931c5](https://github.com/bruzit/infra/commit/02931c56545c3c1d1172386b8547a0187e49bee8))
+
 ## [0.106.0](https://github.com/bruzit/infra/compare/v0.105.0...v0.106.0) (2027-01-01)
 
 ### Features
